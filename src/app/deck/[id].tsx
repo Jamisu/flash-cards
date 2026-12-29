@@ -86,7 +86,7 @@ export default function DeckScreen() {
           <Text style={styles.backLink}>← Decks</Text>
         </Pressable>
         <Text style={[styles.badge, { color: accent, borderColor: `${accent}55` }]}>
-          {card.topic}
+          {deck.title}
         </Text>
         <Text style={styles.counter}>
           {cardIdx + 1} / {deck.cards.length}
