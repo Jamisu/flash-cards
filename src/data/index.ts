@@ -1,9 +1,9 @@
 import type { DeckDefinition, Flashcard } from '../types/flashcards';
-import data_css from './data_css.json';
+import data_css from './data_01.json';
 
 export const DECKS: DeckDefinition[] = [
   {
-    id: 'data_css',
+    id: 'data_01',
     title: 'CSS',
     accent: '#c084fc',
     cards: data_css as Flashcard[],

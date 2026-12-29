@@ -23,7 +23,7 @@ export default function HomeScreen() {
               count={deck.cards.length}
               accent={deck.accent}
               progress={0}
-              onPress={() => router.push(`/deck/${deck.id}`)}
+              onPress={() => router.push(`/deck/${deck.id}` as any)}
             />
           ))}
         </View>
