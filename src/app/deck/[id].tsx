@@ -2,14 +2,14 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, {
-    interpolate,
-    useAnimatedStyle,
-    useSharedValue,
-    withTiming,
+  interpolate,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
 } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { CodeTokens } from '../components/CodeTokens';
-import { getDeckById } from '../data';
+import { CodeTokens } from '../../components/CodeTokens';
+import { getDeckById } from '../../data';
 
 const TOKEN_PALETTE = {
   cm: '#8899aa',
