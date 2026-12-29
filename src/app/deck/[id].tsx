@@ -80,7 +80,9 @@ export default function DeckScreen() {
   return (
     <SafeAreaView style={styles.safe}>
       <View style={styles.hud}>
-        <Pressable onPress={() => router.back()}>
+        <Pressable onPress={() => {
+          router.canGoBack() ? router.back() : router.replace('/');
+        }}>
           <Text style={styles.backLink}>← Decks</Text>
         </Pressable>
         <Text style={[styles.badge, { color: accent, borderColor: `${accent}55` }]}>

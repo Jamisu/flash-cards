@@ -1,0 +1,256 @@
+[
+  {
+    "id": "ts-core-01",
+    "topic": "Core Types",
+    "subtitle": "Primitives & Inference",
+    "accent": "#38bdf8",
+    "front": "What are the main primitive types in TypeScript, and how does inference behave?",
+    "frontCode": null,
+    "back": "TS mirrors JS runtime primitives (string, number, boolean, null, undefined). TypeScript infers most local constants automatically — annotate mainly boundaries (params, public APIs).",
+    "backCode": [
+      { "type": "kw", "text": "let" },
+      { "type": "plain", "text": " age: " },
+      { "type": "sel", "text": "number" },
+      { "type": "plain", "text": " = 42 " },
+      { "type": "cm", "text": "// 64-bit float, same as JS" },
+      { "type": "br" },
+      { "type": "kw", "text": "const" },
+      { "type": "plain", "text": " label = " },
+      { "type": "val", "text": "\"hello\"" },
+      { "type": "plain", "text": " " },
+      { "type": "cm", "text": "// inferred: string" }
+    ]
+  },
+  {
+    "id": "ts-core-02",
+    "topic": "Core Types",
+    "subtitle": "any vs unknown",
+    "accent": "#f87171",
+    "front": "How do any and unknown differ as escape hatches?",
+    "frontCode": null,
+    "back": "any disables the type checker completely. unknown is type-safe: you must narrow it (typeof, guards) before calling methods or accessing properties.",
+    "backCode": [
+      { "type": "kw", "text": "let" },
+      { "type": "plain", "text": " safer: " },
+      { "type": "sel", "text": "unknown" },
+      { "type": "plain", "text": " = input;" },
+      { "type": "br" },
+      { "type": "kw", "text": "if" },
+      { "type": "plain", "text": " (" },
+      { "type": "kw", "text": "typeof" },
+      { "type": "plain", "text": " safer === " },
+      { "type": "val", "text": "\"string\"" },
+      { "type": "plain", "text": ") { safer.toUpperCase(); }" }
+    ]
+  },
+  {
+    "id": "ts-core-03",
+    "topic": "Core Types",
+    "subtitle": "type vs interface",
+    "accent": "#c084fc",
+    "front": "When should you prefer interface vs type alias?",
+    "frontCode": null,
+    "back": "interface is best for object shapes that may be extended or declaration-merged. type handles unions, intersections, tuples, mapped types, and computed aliases.",
+    "backCode": [
+      { "type": "kw", "text": "interface" },
+      { "type": "plain", "text": " Admin " },
+      { "type": "kw", "text": "extends" },
+      { "type": "plain", "text": " User { " },
+      { "type": "prop", "text": "level" },
+      { "type": "plain", "text": ": " },
+      { "type": "sel", "text": "number" },
+      { "type": "plain", "text": "; }" },
+      { "type": "br" },
+      { "type": "kw", "text": "type" },
+      { "type": "plain", "text": " ID = " },
+      { "type": "sel", "text": "string" },
+      { "type": "plain", "text": " | " },
+      { "type": "sel", "text": "number" },
+      { "type": "plain", "text": ";" }
+    ]
+  },
+  {
+    "id": "ts-adv-01",
+    "topic": "Advanced Types",
+    "subtitle": "Generics & Constraints",
+    "accent": "#facc15",
+    "front": "What do <T> and <T extends User> guarantee at the call site?",
+    "frontCode": null,
+    "back": "Generics preserve the exact input/response type without any. extends constrains T so you can safely access required fields while keeping subtypes.",
+    "backCode": [
+      { "type": "kw", "text": "interface" },
+      { "type": "plain", "text": " ApiResponse<" },
+      { "type": "sel", "text": "T" },
+      { "type": "plain", "text": "> { " },
+      { "type": "prop", "text": "data" },
+      { "type": "plain", "text": ": " },
+      { "type": "sel", "text": "T" },
+      { "type": "plain", "text": "; " },
+      { "type": "prop", "text": "status" },
+      { "type": "plain", "text": ": " },
+      { "type": "sel", "text": "number" },
+      { "type": "plain", "text": "; }" },
+      { "type": "br" },
+      { "type": "cm", "text": "// <T extends ListItem> keeps extra fields on T[]" }
+    ]
+  },
+  {
+    "id": "ts-adv-02",
+    "topic": "Advanced Types",
+    "subtitle": "Union vs Intersection",
+    "accent": "#facc15",
+    "front": "What is the practical difference between A | B (union) and A & B (intersection)?",
+    "frontCode": null,
+    "back": "Union (|) means one of the types; only shared members are directly safe before narrowing. Intersection (&) combines shapes so all members must be present.",
+    "backCode": [
+      { "type": "kw", "text": "type" },
+      { "type": "plain", "text": " AdminUser = User & WithRole;" },
+      { "type": "br" },
+      { "type": "cm", "text": "// has name, email, role, level" }
+    ]
+  },
+  {
+    "id": "ts-adv-03",
+    "topic": "Advanced Types",
+    "subtitle": "Literal Types",
+    "accent": "#facc15",
+    "front": "Why are string/number literal unions usually preferred over TypeScript enum?",
+    "frontCode": null,
+    "back": "Literal unions serialize cleanly to JSON, keep bundle size minimal, and produce zero runtime lookup tables (unlike classic enums).",
+    "backCode": [
+      { "type": "kw", "text": "type" },
+      { "type": "plain", "text": " Status = " },
+      { "type": "val", "text": "\"idle\"" },
+      { "type": "plain", "text": " | " },
+      { "type": "val", "text": "\"loading\"" },
+      { "type": "plain", "text": " | " },
+      { "type": "val", "text": "\"error\"" },
+      { "type": "plain", "text": ";" }
+    ]
+  },
+  {
+    "id": "ts-pat-01",
+    "topic": "Patterns",
+    "subtitle": "Discriminated Unions",
+    "accent": "#c084fc",
+    "front": "How do discriminated unions eliminate impossible states in TypeScript?",
+    "frontCode": null,
+    "back": "A shared literal tag (kind / status) lets control-flow narrowing unlock branch-specific fields safely without manual existence hacks.",
+    "backCode": [
+      { "type": "kw", "text": "type" },
+      { "type": "plain", "text": " Result = { " },
+      { "type": "prop", "text": "kind" },
+      { "type": "plain", "text": ": " },
+      { "type": "val", "text": "\"ok\"" },
+      { "type": "plain", "text": "; " },
+      { "type": "prop", "text": "data" },
+      { "type": "plain", "text": ": User } | { " },
+      { "type": "prop", "text": "kind" },
+      { "type": "plain", "text": ": " },
+      { "type": "val", "text": "\"error\"" },
+      { "type": "plain", "text": "; " },
+      { "type": "prop", "text": "error" },
+      { "type": "plain", "text": ": " },
+      { "type": "sel", "text": "string" },
+      { "type": "plain", "text": " };" }
+    ]
+  },
+  {
+    "id": "ts-pat-02",
+    "topic": "Patterns",
+    "subtitle": "Utility Types",
+    "accent": "#c084fc",
+    "front": "Which utility types do you use most to derive DTOs from a single model?",
+    "frontCode": null,
+    "back": "Partial<T> (PATCH), Pick<T, K> (preview), Omit<T, K> (strip secrets), Record<K, V> (maps), plus Required, Readonly, ReturnType, Parameters.",
+    "backCode": [
+      { "type": "kw", "text": "type" },
+      { "type": "plain", "text": " PublicUser = Omit<User, " },
+      { "type": "val", "text": "\"password\"" },
+      { "type": "plain", "text": ">;" },
+      { "type": "br" },
+      { "type": "kw", "text": "type" },
+      { "type": "plain", "text": " UserPatch  = Partial<User>;" }
+    ]
+  },
+  {
+    "id": "ts-pat-03",
+    "topic": "Patterns",
+    "subtitle": "keyof & Indexed Access",
+    "accent": "#c084fc",
+    "front": "How do you write a type-safe property getter with keyof?",
+    "frontCode": null,
+    "back": "Constrain key K extends keyof T and return T[K] so invalid keys fail at compile time.",
+    "backCode": [
+      { "type": "kw", "text": "function" },
+      { "type": "plain", "text": " get<T, K " },
+      { "type": "kw", "text": "extends" },
+      { "type": "plain", "text": " " },
+      { "type": "kw", "text": "keyof" },
+      { "type": "plain", "text": " T>(obj: T, key: K): T[K] { " },
+      { "type": "kw", "text": "return" },
+      { "type": "plain", "text": " obj[key]; }" }
+    ]
+  },
+  {
+    "id": "ts-pat-04",
+    "topic": "Patterns",
+    "subtitle": "as & ! Escape Hatches",
+    "accent": "#fb923c",
+    "front": "Why are as casts and ! non-null assertions risky at runtime?",
+    "frontCode": null,
+    "back": "Both override type checking without runtime validation. If the actual payload or DOM node differs, you still get a runtime crash.",
+    "backCode": [
+      { "type": "cm", "text": "// prefer narrowing or schema validation over blind casts" },
+      { "type": "br" },
+      { "type": "kw", "text": "function" },
+      { "type": "plain", "text": " isString(v: " },
+      { "type": "sel", "text": "unknown" },
+      { "type": "plain", "text": "): v " },
+      { "type": "kw", "text": "is" },
+      { "type": "plain", "text": " " },
+      { "type": "sel", "text": "string" },
+      { "type": "plain", "text": " { " },
+      { "type": "kw", "text": "return" },
+      { "type": "plain", "text": " " },
+      { "type": "kw", "text": "typeof" },
+      { "type": "plain", "text": " v === " },
+      { "type": "val", "text": "\"string\"" },
+      { "type": "plain", "text": "; }" }
+    ]
+  },
+  {
+    "id": "ts-drill-01",
+    "topic": "Drills",
+    "subtitle": "Events & Immutable State",
+    "accent": "#4ade80",
+    "front": "In React/TS, what is the difference between event.target and event.currentTarget, and how do you safely update object state?",
+    "frontCode": null,
+    "back": "currentTarget is the element with the attached handler (typed via MouseEvent<HTMLButtonElement> / ChangeEvent<HTMLInputElement>). Wrap object updates in ({...prev, [name]: value}).",
+    "backCode": [
+      { "type": "kw", "text": "const" },
+      { "type": "plain", "text": " { name, value } = e.target;" },
+      { "type": "br" },
+      { "type": "plain", "text": "setUser(prev => ({ ...prev, [name]: value }));" }
+    ]
+  },
+  {
+    "id": "ts-drill-02",
+    "topic": "Drills",
+    "subtitle": "Async + Null Guards",
+    "accent": "#4ade80",
+    "front": "How do you type async fetch state with loading, error, and nullable data without crashing render?",
+    "frontCode": null,
+    "back": "Use User | null, string | null, Promise<void>, and early-return guards (if (loading), if (error), if (!user)) before reading user.name.",
+    "backCode": [
+      { "type": "kw", "text": "async function" },
+      { "type": "plain", "text": " fetchUser(id: " },
+      { "type": "sel", "text": "string" },
+      { "type": "plain", "text": "): Promise<" },
+      { "type": "kw", "text": "void" },
+      { "type": "plain", "text": "> { " },
+      { "type": "cm", "text": "/* guards narrow user */" },
+      { "type": "plain", "text": " }" }
+    ]
+  }
+]
