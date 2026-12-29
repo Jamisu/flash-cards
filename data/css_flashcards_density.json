@@ -1,0 +1,3923 @@
+[
+  {
+    "id": "cascade-01",
+    "topic": "Cascade",
+    "subtitle": "Priority Order",
+    "accent": "#c084fc",
+    "front": "What is the exact 3-stage priority order of the CSS Cascade when multiple rules target the same property?",
+    "frontCode": null,
+    "back": "CSS resolves conflicts in three strict stages — it only moves to the next stage if two rules tie on the current one:",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* 1. Origin: !important UA > !important author > author > UA */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* 2. Specificity: (ID, Class, Element) */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "#id"
+      },
+      {
+        "type": "plain",
+        "text": "    { "
+      },
+      {
+        "type": "prop",
+        "text": "color"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "red"
+      },
+      {
+        "type": "plain",
+        "text": "; }  "
+      },
+      {
+        "type": "cm",
+        "text": "/* (1,0,0) */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".class"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "color"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "blue"
+      },
+      {
+        "type": "plain",
+        "text": "; } "
+      },
+      {
+        "type": "cm",
+        "text": "/* (0,1,0) */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* 3. Source order: last declared rule wins */"
+      }
+    ]
+  },
+  {
+    "id": "cascade-02",
+    "topic": "Cascade",
+    "subtitle": "Specificity Scores",
+    "accent": "#c084fc",
+    "front": "How are CSS selectors scored in the `(ID, Class, Element)` specificity tuple?",
+    "frontCode": null,
+    "back": "Each selector adds to one of three columns — a single ID beats any number of classes:",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* (0,0,0) */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "*"
+      },
+      {
+        "type": "plain",
+        "text": " { }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* (0,0,1) */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "div"
+      },
+      {
+        "type": "plain",
+        "text": ", "
+      },
+      {
+        "type": "sel",
+        "text": "::before"
+      },
+      {
+        "type": "plain",
+        "text": " { }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* (0,1,0) */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".card"
+      },
+      {
+        "type": "plain",
+        "text": ", "
+      },
+      {
+        "type": "sel",
+        "text": "[type]"
+      },
+      {
+        "type": "plain",
+        "text": ", "
+      },
+      {
+        "type": "sel",
+        "text": ":hover"
+      },
+      {
+        "type": "plain",
+        "text": " { }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* (1,0,0) */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "#header"
+      },
+      {
+        "type": "plain",
+        "text": " { }"
+      }
+    ]
+  },
+  {
+    "id": "cascade-03",
+    "topic": "Cascade",
+    "subtitle": ":is() vs :where()",
+    "accent": "#c084fc",
+    "front": "How do `:is()` and `:where()` differ in specificity?",
+    "frontCode": null,
+    "back": "`:is()` takes the highest specificity of its arguments; `:where()` always has `(0,0,0)` specificity — ideal for resets and defaults:",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* Specificity of highest argument */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ":is(.a, #b)"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "color"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "red"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* Always (0,0,0) — never blocks overrides */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ":where(h1, h2, h3)"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "margin-top"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "0"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "cascade-04",
+    "topic": "Cascade",
+    "subtitle": "@layer Ordering",
+    "accent": "#c084fc",
+    "front": "How does `@layer` change cascade resolution vs unlayered styles?",
+    "frontCode": null,
+    "back": "Unlayered author styles beat **all** layered styles. Inside layers, later-declared layers win — unless `!important` reverses layer order:",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "@layer"
+      },
+      {
+        "type": "plain",
+        "text": " reset, base, components;"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "@layer"
+      },
+      {
+        "type": "plain",
+        "text": " base { "
+      },
+      {
+        "type": "sel",
+        "text": "button"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "padding"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "4px"
+      },
+      {
+        "type": "plain",
+        "text": "; } }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "@layer"
+      },
+      {
+        "type": "plain",
+        "text": " components { "
+      },
+      {
+        "type": "sel",
+        "text": ".btn"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "padding"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "12px"
+      },
+      {
+        "type": "plain",
+        "text": "; } }"
+      }
+    ]
+  },
+  {
+    "id": "cascade-05",
+    "topic": "Cascade",
+    "subtitle": "Reset Keywords",
+    "accent": "#c084fc",
+    "front": "What is the difference between `inherit`, `initial`, `unset`, and `revert`?",
+    "frontCode": null,
+    "back": "They reset properties to different baselines:",
+    "backCode": [
+      {
+        "type": "prop",
+        "text": "inherit"
+      },
+      {
+        "type": "plain",
+        "text": " → computed value from parent"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "initial"
+      },
+      {
+        "type": "plain",
+        "text": " → CSS spec default (ignores UA)"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "unset"
+      },
+      {
+        "type": "plain",
+        "text": "   → inherit if inherited, else initial"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "revert"
+      },
+      {
+        "type": "plain",
+        "text": "  → browser's default stylesheet"
+      }
+    ]
+  },
+  {
+    "id": "cascade-06",
+    "topic": "Cascade",
+    "subtitle": "Custom Properties",
+    "accent": "#c084fc",
+    "front": "How do CSS custom properties (`--var`) behave with the cascade and inheritance?",
+    "frontCode": null,
+    "back": "They inherit and can be overridden in any local scope. Pass a fallback value after a comma inside `var()`:",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* Global scope */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ":root"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "--color-primary"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "#38bdf8"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* Usage with fallback */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".btn"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "color"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "var(--color-primary, #ccc)"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* Local override for descendants only */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".dark"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "--color-primary"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "#c084fc"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "cascade-07",
+    "topic": "Cascade",
+    "subtitle": "!important Trap",
+    "accent": "#c084fc",
+    "front": "Why isn't `!important` simply \"the winner\" in CSS, and when should you use it?",
+    "frontCode": null,
+    "back": "`!important` only shifts the fight to a higher cascade origin/layer — competing `!important` rules still resolve by specificity. Reserve it strictly for third-party overrides.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* Still fights by specificity among !important rules */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "#app .btn"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "color"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "white !important"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".btn"
+      },
+      {
+        "type": "plain",
+        "text": "     { "
+      },
+      {
+        "type": "prop",
+        "text": "color"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "red !important"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "boxmodel-01",
+    "topic": "Box Model",
+    "subtitle": "Box Sizing",
+    "accent": "#38bdf8",
+    "front": "What is the difference between `content-box` and `border-box`, and which one should be set globally?",
+    "frontCode": null,
+    "back": "`content-box` (default) adds padding and border on top of `width`/`height`. `border-box` includes them inside `width`/`height`, so total size stays predictable:",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* Universal reset — include in every project */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "*, *::before, *::after"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "box-sizing"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "border-box"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "boxmodel-02",
+    "topic": "Box Model",
+    "subtitle": "Margin Collapse",
+    "accent": "#38bdf8",
+    "front": "When does Margin Collapse happen, and how do you prevent a child's `margin-top` from escaping its parent?",
+    "frontCode": null,
+    "back": "In normal flow, vertical margins merge (larger one wins). It never happens horizontally, nor inside Flex/Grid. To stop parent-child collapse:",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* Option 1: add padding or border */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".parent"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "padding-top"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "1px"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* Option 2: create a BFC */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".parent"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "overflow"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "hidden"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* Option 3: leave normal flow */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".parent"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "display"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "flex"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "boxmodel-03",
+    "topic": "Box Model",
+    "subtitle": "Logical Properties",
+    "accent": "#38bdf8",
+    "front": "What do `padding-inline` and `padding-block` do compared to standard directional shorthands?",
+    "frontCode": null,
+    "back": "They are direction-aware (writing-mode aware) logical shorthands:",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* left + right (in LTR) */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".box"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "padding-inline"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "24px"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* top + bottom */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".box"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "padding-block"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "16px"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "boxmodel-04",
+    "topic": "Box Model",
+    "subtitle": "Intrinsic Sizing",
+    "accent": "#38bdf8",
+    "front": "How do `min-content`, `max-content`, and `fit-content` differ for `width`?",
+    "frontCode": null,
+    "back": "They size boxes based on their content rather than arbitrary pixel widths:",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* smallest non-breakable word */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "width"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "min-content"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* full content width, no wrap */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "width"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "max-content"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* shrinks to fit, up to available space */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "width"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "fit-content"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      }
+    ]
+  },
+  {
+    "id": "boxmodel-05",
+    "topic": "Box Model",
+    "subtitle": "Border vs Outline",
+    "accent": "#38bdf8",
+    "front": "What is the layout difference between `border` and `outline`?",
+    "frontCode": null,
+    "back": "`border` is part of the box model and affects layout. `outline` is drawn outside the border with zero layout impact — browsers use it for focus rings, so don't remove it without a replacement.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".btn:focus-visible"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "outline"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "2px solid #38bdf8"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "outline-offset"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "4px"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "boxmodel-06",
+    "topic": "Box Model",
+    "subtitle": "box-decoration-break",
+    "accent": "#38bdf8",
+    "front": "How do you keep padding, borders, and backgrounds intact when an inline or fragment box breaks across lines?",
+    "frontCode": null,
+    "back": "`box-decoration-break: clone` reapplies box decorations to each line/column fragment instead of slicing them:",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".tag"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "box-decoration-break"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "clone"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "padding"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "2px 8px"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "flow-01",
+    "topic": "Normal Flow",
+    "subtitle": "Inline vs Inline-Block",
+    "accent": "#4ade80",
+    "front": "Which box model properties does `display: inline` ignore, and how does `inline-block` differ?",
+    "frontCode": null,
+    "back": "`inline` flows like text and ignores `width`, `height`, and vertical `margin`. `inline-block` still sits inline, but respects all box model properties.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* ignores width, height, vertical margin */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "span"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "display"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "inline"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* sits inline, respects full box model */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".badge"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "display"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "inline-block"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "flow-02",
+    "topic": "Normal Flow",
+    "subtitle": "Hiding Elements",
+    "accent": "#4ade80",
+    "front": "How do `display: none`, `visibility: hidden`, and `opacity: 0` differ?",
+    "frontCode": null,
+    "back": "Each hides elements differently for layout, pointer events, and screen readers:",
+    "backCode": [
+      {
+        "type": "prop",
+        "text": "display: none"
+      },
+      {
+        "type": "plain",
+        "text": " → gone from layout, events & SR"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "visibility: hidden"
+      },
+      {
+        "type": "plain",
+        "text": " → holds space, hidden from SR"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "opacity: 0"
+      },
+      {
+        "type": "plain",
+        "text": " → holds space, STILL clickable!"
+      }
+    ]
+  },
+  {
+    "id": "flow-03",
+    "topic": "Normal Flow",
+    "subtitle": "BFC & contents",
+    "accent": "#4ade80",
+    "front": "How do `overflow: hidden` (BFC) and `display: contents` reshape normal flow?",
+    "frontCode": null,
+    "back": "Non-visible `overflow` creates a **BFC** (contains floats, stops margin collapse). `display: contents` drops the wrapper box so children join the parent formatting context.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* BFC container */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".bfc"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "overflow"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "clip"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* Transparent wrapper for flex/grid */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".wrapper"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "display"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "contents"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "flex-01",
+    "topic": "Flexbox",
+    "subtitle": "Axis Alignment",
+    "accent": "#22d3ee",
+    "front": "What does `justify-content` vs `align-items` control, and what happens in `flex-direction: column`?",
+    "frontCode": null,
+    "back": "`justify-content` aligns along the **main axis** (same as `flex-direction`). `align-items` aligns along the **cross axis** (perpendicular). In `column`, they swap: justify = vertical, align = horizontal.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* Perfect centering one-liner */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".center"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "display"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "flex"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "justify-content"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "center"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "align-items"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "center"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "flex-02",
+    "topic": "Flexbox",
+    "subtitle": "Space Distribution",
+    "accent": "#22d3ee",
+    "front": "How do `space-between`, `space-around`, and `space-evenly` differ in `justify-content`?",
+    "frontCode": null,
+    "back": "They distribute free space along the main axis differently:",
+    "backCode": [
+      {
+        "type": "prop",
+        "text": "space-between"
+      },
+      {
+        "type": "plain",
+        "text": " → gaps between items, none at edges"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "space-around"
+      },
+      {
+        "type": "plain",
+        "text": "  → equal space around each item"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "space-evenly"
+      },
+      {
+        "type": "plain",
+        "text": "  → equal gaps between AND at edges"
+      }
+    ]
+  },
+  {
+    "id": "flex-03",
+    "topic": "Flexbox",
+    "subtitle": "flex Shorthand",
+    "accent": "#22d3ee",
+    "front": "What are the 3 properties inside the `flex` shorthand, and what do `flex: 1`, `flex: 0 0 200px`, and `flex: none` mean?",
+    "frontCode": null,
+    "back": "The shorthand order is `flex-grow flex-shrink flex-basis`:",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* grow:1 shrink:1 basis:0 — fills space */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "flex"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "1"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* fixed 200px — won't grow or shrink */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "flex"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "0 0 200px"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* rigid size (grow:0 shrink:0) */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "flex"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "none"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      }
+    ]
+  },
+  {
+    "id": "flex-04",
+    "topic": "Flexbox",
+    "subtitle": "min-width: 0 Bug",
+    "accent": "#22d3ee",
+    "front": "Why does `text-overflow: ellipsis` or shrinking often fail inside a flex row, and what fixes it?",
+    "frontCode": null,
+    "back": "Flex items default to `min-width: auto` (or `min-height: auto` in columns), blocking shrinkage past content width. Set `min-width: 0` on the shrinking child:",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* Allows truncation & scroll inside flex */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".flex-child"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "flex"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "1 1 0"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "min-width"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "0"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "flex-05",
+    "topic": "Flexbox",
+    "subtitle": "Auto Margins",
+    "accent": "#22d3ee",
+    "front": "How do you push a single button or logo to the far right in a flex navbar using `margin`?",
+    "frontCode": null,
+    "back": "Auto margins absorb remaining free space in Flexbox — `margin-left: auto` pins an item to the end of the main axis:",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".nav-cta"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "margin-inline-start"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "auto"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "flex-06",
+    "topic": "Flexbox",
+    "subtitle": "align-content vs align-items",
+    "accent": "#22d3ee",
+    "front": "When does `align-content` actually have an effect in Flexbox?",
+    "frontCode": null,
+    "back": "Only when `flex-wrap: wrap` is enabled and items wrap onto **multiple lines**. It distributes space between the wrapped lines along the cross axis.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".multi-row"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "display"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "flex"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "flex-wrap"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "wrap"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "align-content"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "space-between"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "flex-07",
+    "topic": "Flexbox",
+    "subtitle": "align-self & order",
+    "accent": "#22d3ee",
+    "front": "How do you override cross-axis alignment or visual position for a single flex item?",
+    "frontCode": null,
+    "back": "Use `align-self` to override the container's `align-items`, and `order` to change visual order (without altering DOM order — default is `0`).",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".item"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "align-self"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "flex-end"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* negative moves before siblings */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "order"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "-1"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "grid-01",
+    "topic": "Grid",
+    "subtitle": "auto-fill vs auto-fit",
+    "accent": "#facc15",
+    "front": "In CSS Grid, what is the difference between `auto-fill` and `auto-fit` inside `repeat()`?",
+    "frontCode": null,
+    "back": "Both create as many tracks as fit. The difference appears when there are fewer items than tracks:",
+    "backCode": [
+      {
+        "type": "prop",
+        "text": "auto-fill"
+      },
+      {
+        "type": "plain",
+        "text": " → keeps empty tracks visible"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "auto-fit"
+      },
+      {
+        "type": "plain",
+        "text": "  → collapses empty tracks to 0 (items stretch)"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* Responsive grid — no media queries */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "grid-template-columns"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "repeat(auto-fill, minmax(280px, 1fr))"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      }
+    ]
+  },
+  {
+    "id": "grid-02",
+    "topic": "Grid",
+    "subtitle": "The fr Unit",
+    "accent": "#facc15",
+    "front": "How does the Grid-exclusive `fr` (fraction) unit calculate space?",
+    "frontCode": null,
+    "back": "It distributes **remaining** space proportionally *after* fixed sizes (px, rem, auto) are subtracted:",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* 200px fixed, rest split 1/3 and 2/3 */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".grid"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "display"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "grid"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "grid-template-columns"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "200px 1fr 2fr"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "grid-03",
+    "topic": "Grid",
+    "subtitle": "minmax() & Overflow",
+    "accent": "#facc15",
+    "front": "Why is `minmax(0, 1fr)` often safer than `1fr` for preventing grid blowout?",
+    "frontCode": null,
+    "back": "`1fr` is shorthand for `minmax(auto, 1fr)`, so long unbreakable children can expand the column. `minmax(0, 1fr)` lets tracks shrink to zero:",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* Prevents wide code/tables from blowing grid */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".grid"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "grid-template-columns"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "minmax(0, 1fr) 280px"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "grid-04",
+    "topic": "Grid",
+    "subtitle": "Named Areas",
+    "accent": "#facc15",
+    "front": "How do you define a visual page layout template using `grid-template-areas`?",
+    "frontCode": null,
+    "back": "Define strings representing rows on the container, then assign children with `grid-area`:",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".page"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "grid-template-areas"
+      },
+      {
+        "type": "plain",
+        "text": ":"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "    "
+      },
+      {
+        "type": "val",
+        "text": "\"header header\""
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "    "
+      },
+      {
+        "type": "val",
+        "text": "\"sidebar main\""
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "    "
+      },
+      {
+        "type": "val",
+        "text": "\"footer footer\""
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".header"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "grid-area"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "header"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "grid-05",
+    "topic": "Grid",
+    "subtitle": "Line Placement",
+    "accent": "#facc15",
+    "front": "What does `grid-column: 1 / -1` do compared to `grid-column: span 2`?",
+    "frontCode": null,
+    "back": "`1 / -1` stretches an item from the very first explicit line to the very last line. `span 2` spans 2 columns from its auto-placed start.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* Full width across explicit columns */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".banner"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "grid-column"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "1 / -1"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* Span 2 columns from auto position */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".wide"
+      },
+      {
+        "type": "plain",
+        "text": "   { "
+      },
+      {
+        "type": "prop",
+        "text": "grid-column"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "span 2"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "grid-06",
+    "topic": "Grid",
+    "subtitle": "Dense Packing",
+    "accent": "#facc15",
+    "front": "What does `grid-auto-flow: dense` do, and what is the accessibility caveat?",
+    "frontCode": null,
+    "back": "It backfills earlier gaps with smaller later items — great for masonry-like mosaics, but visual order can diverge heavily from DOM/keyboard order.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".gallery"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "grid-auto-flow"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "row dense"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "grid-07",
+    "topic": "Grid",
+    "subtitle": "Subgrid Alignment",
+    "accent": "#facc15",
+    "front": "What problem does `grid-template-columns: subgrid` solve on nested cards?",
+    "frontCode": null,
+    "back": "It lets a nested grid item inherit its parent's track lines so headers, bodies, and footers align across sibling cards:",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".card"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "display"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "grid"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "grid-template-rows"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "subgrid"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "position-01",
+    "topic": "Positioning",
+    "subtitle": "Relative vs Absolute",
+    "accent": "#fb923c",
+    "front": "What is the reference point for `position: absolute`, and what happens if no ancestor is positioned?",
+    "frontCode": null,
+    "back": "`absolute` removes the element from normal flow and positions it relative to the nearest **non-static** ancestor. If none exists, it falls back to `<html>`.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* Always set relative on the intended parent */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".parent"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "position"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "relative"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".badge"
+      },
+      {
+        "type": "plain",
+        "text": "  {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "position"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "absolute"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "top"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "0"
+      },
+      {
+        "type": "plain",
+        "text": "; "
+      },
+      {
+        "type": "prop",
+        "text": "right"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "0"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "position-02",
+    "topic": "Positioning",
+    "subtitle": "Sticky Traps",
+    "accent": "#fb923c",
+    "front": "Why does `position: sticky` often fail even when `top: 0` is set?",
+    "frontCode": null,
+    "back": "Besides missing a threshold offset, `sticky` breaks if an ancestor has `overflow: hidden` (use `clip` or remove clipping) or if the parent is shorter than the sticky box.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* Scrolls normally until hitting top: 0 */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".nav"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "position"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "sticky"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "top"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "0"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "position-03",
+    "topic": "Positioning",
+    "subtitle": "inset Shorthand",
+    "accent": "#fb923c",
+    "front": "What does the modern `inset: 0` shorthand replace?",
+    "frontCode": null,
+    "back": "It replaces setting `top: 0; right: 0; bottom: 0; left: 0;` — cleanly pinning all four edges of a positioned element.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".backdrop"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "position"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "fixed"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "inset"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "0"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "position-04",
+    "topic": "Positioning",
+    "subtitle": "z-index Rules",
+    "accent": "#fb923c",
+    "front": "Why does `z-index` have no effect on a default element?",
+    "frontCode": null,
+    "back": "`z-index` only works on **positioned** elements (`relative`, `absolute`, `fixed`, `sticky`) or Flex/Grid items. `static` elements ignore `z-index` completely.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* Ignored! static element */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".broken"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "z-index"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "999"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* Works! */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".fixed"
+      },
+      {
+        "type": "plain",
+        "text": "  { "
+      },
+      {
+        "type": "prop",
+        "text": "position"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "relative"
+      },
+      {
+        "type": "plain",
+        "text": "; "
+      },
+      {
+        "type": "prop",
+        "text": "z-index"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "10"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "position-05",
+    "topic": "Positioning",
+    "subtitle": "Stacking Context",
+    "accent": "#fb923c",
+    "front": "What is the cleanest CSS property to contain `z-index` wars inside a component without changing its positioning?",
+    "frontCode": null,
+    "back": "`isolation: isolate` explicitly creates a new stacking context, preventing internal z-index values from leaking out.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".card"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "isolation"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "isolate"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "position-06",
+    "topic": "Positioning",
+    "subtitle": "Fixed vs Transform",
+    "accent": "#fb923c",
+    "front": "What breaks `position: fixed` inside a parent container?",
+    "frontCode": null,
+    "back": "If any ancestor has `transform`, `perspective`, `filter`, or `backdrop-filter`, `fixed` anchors to that ancestor instead of the viewport.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* Transforms turn ancestor into containing block */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".animated-shell"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "transform"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "translateZ(0)"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "typography-01",
+    "topic": "Typography",
+    "subtitle": "em vs rem",
+    "accent": "#f472b6",
+    "front": "What is the key danger of nesting `em` units compared to using `rem`?",
+    "frontCode": null,
+    "back": "`em` is relative to the element's *own* `font-size`, so it **compounds** when nested (`1.2em` inside `1.2em` = `1.44x`). `rem` is always relative to `:root` / `html` and never compounds.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* Use rem for global layout & type */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "font-size"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "1.5rem"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* Use em for spacing tied to own text */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "letter-spacing"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "0.02em"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      }
+    ]
+  },
+  {
+    "id": "typography-02",
+    "topic": "Typography",
+    "subtitle": "line-height",
+    "accent": "#f472b6",
+    "front": "Why should `line-height` usually be **unitless** (e.g. `1.6`) instead of `24px`?",
+    "frontCode": null,
+    "back": "A unitless value inherits as a **multiplier** relative to each child's own `font-size`. A fixed unit (`24px`) inherits as a fixed pixel height, causing overlap inside larger headings.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "/* scales cleanly with children */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "body"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "line-height"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "1.6"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "/* fixed — can overlap on h1/h2 */"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "body"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "line-height"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "24px"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "typography-03",
+    "topic": "Typography",
+    "subtitle": "Multi-line Clamp",
+    "accent": "#f472b6",
+    "front": "How do you truncate text with an ellipsis after exactly 3 lines in CSS?",
+    "frontCode": null,
+    "back": "Combine `line-clamp` / `-webkit-line-clamp` with overflow clipping:",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".excerpt"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "display"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "-webkit-box"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "-webkit-line-clamp"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "3"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "-webkit-box-orient"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "vertical"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "overflow"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "hidden"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "typography-04",
+    "topic": "Typography",
+    "subtitle": "font-display",
+    "accent": "#f472b6",
+    "front": "How do `font-display: swap`, `optional`, and `block` differ when loading custom fonts?",
+    "frontCode": null,
+    "back": "They control whether text is shown while waiting for the webfont file:",
+    "backCode": [
+      {
+        "type": "prop",
+        "text": "swap"
+      },
+      {
+        "type": "plain",
+        "text": "     → show fallback, swap when loaded (body)"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "optional"
+      },
+      {
+        "type": "plain",
+        "text": " → use custom font only if cached"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "block"
+      },
+      {
+        "type": "plain",
+        "text": "    → hide text until loaded (avoid — FOIT)"
+      }
+    ]
+  },
+  {
+    "id": "typography-05",
+    "topic": "Typography",
+    "subtitle": "text-wrap & Alignment",
+    "accent": "#f472b6",
+    "front": "What do `text-wrap: balance`, `pretty`, and `text-align: start` solve?",
+    "frontCode": null,
+    "back": "`balance` evens out short headings; `pretty` reduces orphan last words; `start` adapts to LTR/RTL writing direction.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "h1, h2"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "text-wrap"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "balance"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "p"
+      },
+      {
+        "type": "plain",
+        "text": "      { "
+      },
+      {
+        "type": "prop",
+        "text": "text-wrap"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "pretty"
+      },
+      {
+        "type": "plain",
+        "text": "; "
+      },
+      {
+        "type": "prop",
+        "text": "text-align"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "start"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "visual-01",
+    "topic": "Visual",
+    "subtitle": "Modern Color Syntax",
+    "accent": "#fb923c",
+    "front": "Why is `oklch()` useful for design systems, and what does `currentColor` do?",
+    "frontCode": null,
+    "back": "`oklch()` is perceptually uniform for predictable contrast/themes. `currentColor` pulls the element's `color` into borders or SVG strokes/fills.",
+    "backCode": [
+      {
+        "type": "prop",
+        "text": "color"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "oklch(0.75 0.17 215)"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "border-color"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "currentColor"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      }
+    ]
+  },
+  {
+    "id": "visual-02",
+    "topic": "Visual",
+    "subtitle": "Stacked Backgrounds",
+    "accent": "#fb923c",
+    "front": "When stacking multiple `background` layers separated by commas, which layer sits on top?",
+    "frontCode": null,
+    "back": "The **first** layer listed renders on top — ideal for placing a gradient scrim over photography:",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".hero"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "background"
+      },
+      {
+        "type": "plain",
+        "text": ":"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "    "
+      },
+      {
+        "type": "val",
+        "text": "linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5))"
+      },
+      {
+        "type": "plain",
+        "text": ","
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "    "
+      },
+      {
+        "type": "val",
+        "text": "url('hero.jpg') center/cover no-repeat"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "visual-03",
+    "topic": "Visual",
+    "subtitle": "Filters & Backdrop",
+    "accent": "#fb923c",
+    "front": "How do `filter: drop-shadow()` and `backdrop-filter` differ from `box-shadow`?",
+    "frontCode": null,
+    "back": "`drop-shadow()` follows alpha transparency (SVG/PNG). `backdrop-filter` blurs/tints what sits *behind* the box:",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".glass"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "backdrop-filter"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "blur(12px)"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "filter"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "drop-shadow(0 4px 8px rgba(0,0,0,.4))"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "visual-04",
+    "topic": "Visual",
+    "subtitle": "Individual Transforms",
+    "accent": "#fb923c",
+    "front": "Why prefer `translate`, `rotate`, and `scale` over chaining `transform` functions?",
+    "frontCode": null,
+    "back": "Standalone properties let you animate or override one axis/aspect without clobbering the rest of the transform stack.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".card:hover"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "translate"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "0 -4px"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "scale"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "1.02"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "rotate"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "1deg"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "transitions-01",
+    "topic": "Transitions",
+    "subtitle": "Compositor Rule",
+    "accent": "#22d3ee",
+    "front": "Which two CSS properties should you almost exclusively animate for 60fps, and why avoid `transition: all`?",
+    "frontCode": null,
+    "back": "`transform` and `opacity` run on the GPU compositor without layout reflows. `all` accidentally animates unintended state changes.",
+    "backCode": [
+      {
+        "type": "prop",
+        "text": "transition"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "transform 0.3s ease, opacity 0.2s ease"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      }
+    ]
+  },
+  {
+    "id": "transitions-02",
+    "topic": "Transitions",
+    "subtitle": "Easing Curves",
+    "accent": "#22d3ee",
+    "front": "When should you choose `ease-out` vs `ease-in` vs `linear`?",
+    "frontCode": null,
+    "back": "Match easing to perceived momentum:",
+    "backCode": [
+      {
+        "type": "prop",
+        "text": "ease-out"
+      },
+      {
+        "type": "plain",
+        "text": " → fast start, slow end (entering UI)"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "ease-in"
+      },
+      {
+        "type": "plain",
+        "text": "  → slow start, fast end (exiting UI)"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "prop",
+        "text": "linear"
+      },
+      {
+        "type": "plain",
+        "text": "   → constant speed (progress / scrub)"
+      }
+    ]
+  },
+  {
+    "id": "transitions-03",
+    "topic": "Transitions",
+    "subtitle": "fill-mode & will-change",
+    "accent": "#22d3ee",
+    "front": "What do `animation-fill-mode: both` and `will-change: transform` do?",
+    "frontCode": null,
+    "back": "`both` holds start/end keyframes outside active timing. `will-change` hints early GPU layer promotion — use sparingly to avoid VRAM bloat.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".card"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "animation"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "fadeIn 0.4s ease-out both"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".drawer"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "will-change"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "transform"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "transitions-04",
+    "topic": "Transitions",
+    "subtitle": "prefers-reduced-motion",
+    "accent": "#22d3ee",
+    "front": "How do you collapse motion for users who request reduced motion?",
+    "frontCode": null,
+    "back": "Scope a `@media (prefers-reduced-motion: reduce)` override to trim animation/transition durations:",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "@media"
+      },
+      {
+        "type": "plain",
+        "text": " (prefers-reduced-motion: reduce) {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "sel",
+        "text": "*"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "animation-duration"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "0.01ms !important"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "responsive-01",
+    "topic": "Responsive",
+    "subtitle": "clamp() min() max()",
+    "accent": "#4ade80",
+    "front": "What are the 3 arguments of `clamp()` and how does it eliminate media queries?",
+    "frontCode": null,
+    "back": "`clamp(min, preferred, max)` defines fluid scaling clamped between hard bounds:",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "h1"
+      },
+      {
+        "type": "plain",
+        "text": "    { "
+      },
+      {
+        "type": "prop",
+        "text": "font-size"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "clamp(1.5rem, 4vw, 3rem)"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": ".wrap"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "width"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "clamp(300px, 90%, 960px)"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "responsive-02",
+    "topic": "Responsive",
+    "subtitle": "@container Queries",
+    "accent": "#4ade80",
+    "front": "How do `@container` queries differ from `@media` queries?",
+    "frontCode": null,
+    "back": "`@media` queries the viewport; `@container` queries an ancestor's size so reusable components adapt in any slot:",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".card-wrap"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "container-type"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "inline-size"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "@container"
+      },
+      {
+        "type": "plain",
+        "text": " (min-width: 400px) {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "sel",
+        "text": ".card"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "grid-template-columns"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "auto 1fr"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "responsive-03",
+    "topic": "Responsive",
+    "subtitle": "Viewport Units",
+    "accent": "#4ade80",
+    "front": "Why prefer `100dvh` / `svh` over `100vh` on mobile?",
+    "frontCode": null,
+    "back": "`dvh` (dynamic) and `svh` (small) track collapsible mobile browser chrome so full-height screens don't clip.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".screen"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "min-height"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "100dvh"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "responsive-04",
+    "topic": "Responsive",
+    "subtitle": "Media Range Syntax",
+    "accent": "#4ade80",
+    "front": "What does modern `@media` range syntax look like for a width interval?",
+    "frontCode": null,
+    "back": "Use comparison operators directly instead of verbose `min-width` / `max-width` pairs:",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "@media"
+      },
+      {
+        "type": "plain",
+        "text": " ("
+      },
+      {
+        "type": "val",
+        "text": "640px"
+      },
+      {
+        "type": "plain",
+        "text": " <= width <= "
+      },
+      {
+        "type": "val",
+        "text": "960px"
+      },
+      {
+        "type": "plain",
+        "text": ") {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "sel",
+        "text": ".grid"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "gap"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "16px"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "responsive-05",
+    "topic": "Responsive",
+    "subtitle": "Percentage Trap",
+    "accent": "#4ade80",
+    "front": "What is the % `padding-top` / `margin-top` trap in CSS?",
+    "frontCode": null,
+    "back": "Percentage `padding` and `margin` resolve against the containing block's **width** — even vertically. Use `aspect-ratio` instead:",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".video"
+      },
+      {
+        "type": "plain",
+        "text": " { "
+      },
+      {
+        "type": "prop",
+        "text": "aspect-ratio"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "16 / 9"
+      },
+      {
+        "type": "plain",
+        "text": "; }"
+      }
+    ]
+  },
+  {
+    "id": "responsive-06",
+    "topic": "Responsive",
+    "subtitle": "Fluid Safe Areas",
+    "accent": "#4ade80",
+    "front": "How do you combine notch safe-area insets with component padding?",
+    "frontCode": null,
+    "back": "Wrap `env(safe-area-inset-*)` inside `max()` so content clears hardware cutouts without collapsing base padding:",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": ".bar"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "prop",
+        "text": "padding-bottom"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "max(16px, env(safe-area-inset-bottom))"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  }
+]
