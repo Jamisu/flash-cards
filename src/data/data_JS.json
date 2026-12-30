@@ -1,0 +1,2525 @@
+[
+  {
+    "id": "js-scope-01",
+    "topic": "Scope & Execution",
+    "subtitle": "Call Stack",
+    "accent": "#facc15",
+    "front": "How does the JavaScript Call Stack manage function execution, and what causes a stack overflow?",
+    "frontCode": null,
+    "back": "JS is single-threaded with one call stack. Functions push onto the stack when called and pop off when they return. Infinite recursion fills the stack with no returns, causing a stack overflow.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "function"
+      },
+      {
+        "type": "plain",
+        "text": " c() { "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "val",
+        "text": "'done'"
+      },
+      {
+        "type": "plain",
+        "text": "; } "
+      },
+      {
+        "type": "cm",
+        "text": "// 3. pushed -> popped"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "function"
+      },
+      {
+        "type": "plain",
+        "text": " b() { "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " c(); }    "
+      },
+      {
+        "type": "cm",
+        "text": "// 2. pushed"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "function"
+      },
+      {
+        "type": "plain",
+        "text": " a() { "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " b(); }    "
+      },
+      {
+        "type": "cm",
+        "text": "// 1. pushed"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "a(); "
+      },
+      {
+        "type": "cm",
+        "text": "// stack: [global -> a -> b -> c]"
+      }
+    ]
+  },
+  {
+    "id": "js-scope-02",
+    "topic": "Scope & Execution",
+    "subtitle": "Lexical Scope",
+    "accent": "#facc15",
+    "front": "What is Lexical Scope, and how does the scope chain resolve variable lookups?",
+    "frontCode": null,
+    "back": "A function's scope is determined by where it is **written** (not where it is called). Lookup walks outward: own scope -> parent -> grandparent -> global -> ReferenceError.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " x = "
+      },
+      {
+        "type": "val",
+        "text": "'global'"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "function"
+      },
+      {
+        "type": "plain",
+        "text": " outer() {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " x = "
+      },
+      {
+        "type": "val",
+        "text": "'outer'"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "kw",
+        "text": "function"
+      },
+      {
+        "type": "plain",
+        "text": " inner() { console.log(x); } "
+      },
+      {
+        "type": "cm",
+        "text": "// 'outer'"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "js-scope-03",
+    "topic": "Scope & Execution",
+    "subtitle": "var vs let vs const",
+    "accent": "#facc15",
+    "front": "How do `var`, `let`, and `const` differ in scoping and reassignment?",
+    "frontCode": null,
+    "back": "`var` is function-scoped and leaks out of blocks. `let` and `const` are block-scoped. `const` prevents reassigning the binding, though mutating an object's properties is still allowed.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "if"
+      },
+      {
+        "type": "plain",
+        "text": " ("
+      },
+      {
+        "type": "kw",
+        "text": "true"
+      },
+      {
+        "type": "plain",
+        "text": ") { "
+      },
+      {
+        "type": "kw",
+        "text": "var"
+      },
+      {
+        "type": "plain",
+        "text": " x = 2; } "
+      },
+      {
+        "type": "cm",
+        "text": "// leaks outside block"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "if"
+      },
+      {
+        "type": "plain",
+        "text": " ("
+      },
+      {
+        "type": "kw",
+        "text": "true"
+      },
+      {
+        "type": "plain",
+        "text": ") { "
+      },
+      {
+        "type": "kw",
+        "text": "let"
+      },
+      {
+        "type": "plain",
+        "text": " y = 2; } "
+      },
+      {
+        "type": "cm",
+        "text": "// contained in block"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " obj = { "
+      },
+      {
+        "type": "prop",
+        "text": "a"
+      },
+      {
+        "type": "plain",
+        "text": ": 1 };"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "obj.a = 2; "
+      },
+      {
+        "type": "cm",
+        "text": "// OK (mutation) | obj = {} -> TypeError"
+      }
+    ]
+  },
+  {
+    "id": "js-scope-04",
+    "topic": "Scope & Execution",
+    "subtitle": "Hoisting & TDZ",
+    "accent": "#facc15",
+    "front": "How does hoisting differ between `var`, `let`/`const` (TDZ), and function declarations?",
+    "frontCode": null,
+    "back": "`var` is hoisted and initialized to `undefined`. `let`/`const` are hoisted but uninitialized in the **Temporal Dead Zone** (throws ReferenceError). Function declarations are fully hoisted; expressions are not.",
+    "backCode": [
+      {
+        "type": "plain",
+        "text": "console.log(a); "
+      },
+      {
+        "type": "cm",
+        "text": "// undefined (var hoisted)"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "var"
+      },
+      {
+        "type": "plain",
+        "text": " a = 1;"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "console.log(b); "
+      },
+      {
+        "type": "cm",
+        "text": "// ReferenceError (TDZ)"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "let"
+      },
+      {
+        "type": "plain",
+        "text": " b = 2;"
+      }
+    ]
+  },
+  {
+    "id": "js-types-01",
+    "topic": "Types & Coercion",
+    "subtitle": "Primitives vs Reference",
+    "accent": "#fb923c",
+    "front": "What are the 7 primitive types in JS, and how do they differ from reference types in memory?",
+    "frontCode": null,
+    "back": "Primitives (`string`, `number`, `bigint`, `boolean`, `undefined`, `null`, `symbol`) are copied and compared by **value**. Objects/arrays/functions are copied by **reference** (pointer).",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "let"
+      },
+      {
+        "type": "plain",
+        "text": " a = 5, b = a; a = 10; "
+      },
+      {
+        "type": "cm",
+        "text": "// b is still 5"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " o1 = { "
+      },
+      {
+        "type": "prop",
+        "text": "x"
+      },
+      {
+        "type": "plain",
+        "text": ": 1 }, o2 = o1;"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "o1.x = 99; "
+      },
+      {
+        "type": "cm",
+        "text": "// o2.x is 99 (same reference)"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "{} === {};  "
+      },
+      {
+        "type": "cm",
+        "text": "// false (different objects)"
+      }
+    ]
+  },
+  {
+    "id": "js-types-02",
+    "topic": "Types & Coercion",
+    "subtitle": "typeof & instanceof",
+    "accent": "#fb923c",
+    "front": "What are the main `typeof` gotchas, and how should you reliably check for an array?",
+    "frontCode": null,
+    "back": "`typeof null` returns `'object'` (legacy bug) and `typeof []` also returns `'object'`. Use `Array.isArray()` for arrays; `instanceof` checks the prototype chain.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "typeof"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "kw",
+        "text": "null"
+      },
+      {
+        "type": "plain",
+        "text": "           "
+      },
+      {
+        "type": "cm",
+        "text": "// 'object' (gotcha!)"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "typeof"
+      },
+      {
+        "type": "plain",
+        "text": " []             "
+      },
+      {
+        "type": "cm",
+        "text": "// 'object'"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "Array.isArray([])       "
+      },
+      {
+        "type": "cm",
+        "text": "// true (correct way)"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "[] "
+      },
+      {
+        "type": "kw",
+        "text": "instanceof"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "sel",
+        "text": "Array"
+      },
+      {
+        "type": "plain",
+        "text": "     "
+      },
+      {
+        "type": "cm",
+        "text": "// true"
+      }
+    ]
+  },
+  {
+    "id": "js-types-03",
+    "topic": "Types & Coercion",
+    "subtitle": "Truthy & Falsy",
+    "accent": "#fb923c",
+    "front": "What are the falsy values in JavaScript, and what are the common truthy gotchas?",
+    "frontCode": null,
+    "back": "The falsy values are `false`, `0`, `-0`, `0n`, `\"\"`, `null`, `undefined`, and `NaN`. Everything else is truthy — including empty arrays, empty objects, and `'0'`.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "// Falsy: false, 0, -0, 0n, '', null, undefined, NaN"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "if"
+      },
+      {
+        "type": "plain",
+        "text": " ([])  { } "
+      },
+      {
+        "type": "cm",
+        "text": "// truthy!"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "if"
+      },
+      {
+        "type": "plain",
+        "text": " ({})  { } "
+      },
+      {
+        "type": "cm",
+        "text": "// truthy!"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "if"
+      },
+      {
+        "type": "plain",
+        "text": " ("
+      },
+      {
+        "type": "val",
+        "text": "'0'"
+      },
+      {
+        "type": "plain",
+        "text": ") { } "
+      },
+      {
+        "type": "cm",
+        "text": "// truthy!"
+      }
+    ]
+  },
+  {
+    "id": "js-types-04",
+    "topic": "Types & Coercion",
+    "subtitle": "== vs === & ?? vs ||",
+    "accent": "#fb923c",
+    "front": "How do `==` vs `===` and `??` (nullish coalescing) vs `||` differ?",
+    "frontCode": null,
+    "back": "`==` coerces types; `===` does not. Always use `===` (except optionally `val == null` to catch both `null` and `undefined`). `??` only falls back on `null`/`undefined`, preserving `0` and `''`.",
+    "backCode": [
+      {
+        "type": "plain",
+        "text": "0 == "
+      },
+      {
+        "type": "val",
+        "text": "''"
+      },
+      {
+        "type": "plain",
+        "text": "           "
+      },
+      {
+        "type": "cm",
+        "text": "// true (coercion)"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "0 === "
+      },
+      {
+        "type": "val",
+        "text": "''"
+      },
+      {
+        "type": "plain",
+        "text": "          "
+      },
+      {
+        "type": "cm",
+        "text": "// false (strict)"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "input ?? "
+      },
+      {
+        "type": "val",
+        "text": "'def'"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "cm",
+        "text": "// keeps 0 and ''"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "input || "
+      },
+      {
+        "type": "val",
+        "text": "'def'"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "cm",
+        "text": "// replaces 0 and ''"
+      }
+    ]
+  },
+  {
+    "id": "js-fn-01",
+    "topic": "Functions",
+    "subtitle": "Four Function Forms",
+    "accent": "#4ade80",
+    "front": "What are the 4 ways to write a function in JS, and how do arrow functions differ?",
+    "frontCode": null,
+    "back": "Declaration, expression, arrow, and method shorthand. Arrow functions have **no own `this`**, no `arguments` object, and are always expressions (not hoisted).",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "function"
+      },
+      {
+        "type": "plain",
+        "text": " add(a, b) { "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " a + b; } "
+      },
+      {
+        "type": "cm",
+        "text": "// hoisted"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " add = (a, b) => a + b;          "
+      },
+      {
+        "type": "cm",
+        "text": "// arrow"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " mkObj = () => ({ "
+      },
+      {
+        "type": "prop",
+        "text": "k"
+      },
+      {
+        "type": "plain",
+        "text": ": "
+      },
+      {
+        "type": "val",
+        "text": "'v'"
+      },
+      {
+        "type": "plain",
+        "text": " });    "
+      },
+      {
+        "type": "cm",
+        "text": "// wrap object"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " calc = { add(a, b) { "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " a+b; } };"
+      }
+    ]
+  },
+  {
+    "id": "js-fn-02",
+    "topic": "Functions",
+    "subtitle": "Default, Rest & Spread",
+    "accent": "#4ade80",
+    "front": "How do default parameters, rest (`...args`), and spread (`...arr`) work?",
+    "frontCode": null,
+    "back": "Defaults kick in when an arg is `undefined`. **Rest** collects remaining args into an array; **spread** expands an iterable into individual args or shallow copies.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " greet = (name = "
+      },
+      {
+        "type": "val",
+        "text": "'World'"
+      },
+      {
+        "type": "plain",
+        "text": ") => name;"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " sum = (...nums) => nums.reduce((a, b) => a + b, 0);"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " copy = [...nums];"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " merged = { ...obj1, ...obj2 };"
+      }
+    ]
+  },
+  {
+    "id": "js-fn-03",
+    "topic": "Functions",
+    "subtitle": "IIFE",
+    "accent": "#4ade80",
+    "front": "What is an IIFE and why was it historically used?",
+    "frontCode": null,
+    "back": "An **Immediately Invoked Function Expression** defines and executes itself immediately to create a private scope so nothing leaks out (the pre-ES-module pattern).",
+    "backCode": [
+      {
+        "type": "plain",
+        "text": "("
+      },
+      {
+        "type": "kw",
+        "text": "function"
+      },
+      {
+        "type": "plain",
+        "text": "() {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " secret = "
+      },
+      {
+        "type": "val",
+        "text": "'private'"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "})();"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "(() => { "
+      },
+      {
+        "type": "cm",
+        "text": "/* arrow IIFE */"
+      },
+      {
+        "type": "plain",
+        "text": " })();"
+      }
+    ]
+  },
+  {
+    "id": "js-fn-04",
+    "topic": "Functions",
+    "subtitle": "Pure Functions & Immutability",
+    "accent": "#4ade80",
+    "front": "What defines a pure function, and what are side effects?",
+    "frontCode": null,
+    "back": "A pure function returns the same output for the same input and touches nothing outside itself. Side effects include DOM updates, network calls, logging, or mutating external state.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "// Pure — predictable, testable"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " double = x => x * 2;"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "// Immutable updates"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " addItem = (list, item) => [...list, item];"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " patchUser = (u, p) => ({ ...u, ...p });"
+      }
+    ]
+  },
+  {
+    "id": "js-clos-01",
+    "topic": "Closures",
+    "subtitle": "Basic Closure",
+    "accent": "#22d3ee",
+    "front": "What is a closure in JavaScript — does it capture a copy or a live reference?",
+    "frontCode": null,
+    "back": "A closure is a function that retains access to its outer scope even after the outer function has returned. It holds a **live reference** (not a copy) to those variables.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "function"
+      },
+      {
+        "type": "plain",
+        "text": " makeCounter() {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "kw",
+        "text": "let"
+      },
+      {
+        "type": "plain",
+        "text": " count = 0;"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " () => ++count;"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " c = makeCounter(); "
+      },
+      {
+        "type": "cm",
+        "text": "// c() -> 1, then 2"
+      }
+    ]
+  },
+  {
+    "id": "js-clos-02",
+    "topic": "Closures",
+    "subtitle": "Private Variables Pattern",
+    "accent": "#22d3ee",
+    "front": "How do you use closures to simulate private state?",
+    "frontCode": null,
+    "back": "Declare state inside the outer function and return an object of methods that close over it. External code cannot access or mutate the variable directly.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "function"
+      },
+      {
+        "type": "plain",
+        "text": " createAccount(initial) {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "kw",
+        "text": "let"
+      },
+      {
+        "type": "plain",
+        "text": " balance = initial; "
+      },
+      {
+        "type": "cm",
+        "text": "// private"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "    deposit(n) { "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " (balance += n); },"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "    getBalance() { "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " balance; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  };"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "js-clos-03",
+    "topic": "Closures",
+    "subtitle": "Currying",
+    "accent": "#22d3ee",
+    "front": "How does currying use closures, and why does it compose well with array methods?",
+    "frontCode": null,
+    "back": "Each call returns a new function closing over the previous argument until all are collected. Ideal for creating reusable predicates for `filter` / `map`.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " add = a => b => c => a + b + c;"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "add(1)(2)(3); "
+      },
+      {
+        "type": "cm",
+        "text": "// 6"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " gt = min => x => x > min;"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "[1, 5, 3, 8].filter(gt(4)); "
+      },
+      {
+        "type": "cm",
+        "text": "// [5, 8]"
+      }
+    ]
+  },
+  {
+    "id": "js-clos-04",
+    "topic": "Closures",
+    "subtitle": "Memoization",
+    "accent": "#22d3ee",
+    "front": "How does memoization leverage a closure?",
+    "frontCode": null,
+    "back": "A `Map` cache lives privately in the outer function's scope and persists across calls, returning cached results when the same arguments repeat.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "function"
+      },
+      {
+        "type": "plain",
+        "text": " memoize(fn) {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " cache = "
+      },
+      {
+        "type": "kw",
+        "text": "new"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "sel",
+        "text": "Map"
+      },
+      {
+        "type": "plain",
+        "text": "();"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " (...args) => {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "    "
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " k = JSON.stringify(args);"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "    "
+      },
+      {
+        "type": "kw",
+        "text": "if"
+      },
+      {
+        "type": "plain",
+        "text": " (cache.has(k)) "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " cache.get(k);"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "    "
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " res = fn(...args);"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "    cache.set(k, res); "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " res;"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  };"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "id": "js-clos-05",
+    "topic": "Closures",
+    "subtitle": "Loop Bug (var vs let)",
+    "accent": "#22d3ee",
+    "front": "Why does `setTimeout` inside a `for (var i = 0; i < 3; i++)` loop print `3, 3, 3`?",
+    "frontCode": null,
+    "back": "`var` creates one shared `i` across all closures. By the time the timers run, `i` is `3`. Using `let` gives each iteration its own block-scoped `i`.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "// Bug: prints 3, 3, 3"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "for"
+      },
+      {
+        "type": "plain",
+        "text": " ("
+      },
+      {
+        "type": "kw",
+        "text": "var"
+      },
+      {
+        "type": "plain",
+        "text": " i = 0; i < 3; i++) setTimeout(() => log(i), 0);"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "// Fix: prints 0, 1, 2"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "for"
+      },
+      {
+        "type": "plain",
+        "text": " ("
+      },
+      {
+        "type": "kw",
+        "text": "let"
+      },
+      {
+        "type": "plain",
+        "text": " i = 0; i < 3; i++) setTimeout(() => log(i), 0);"
+      }
+    ]
+  },
+  {
+    "id": "js-proto-01",
+    "topic": "Prototypes",
+    "subtitle": "Prototype Chain",
+    "accent": "#c084fc",
+    "front": "How does JavaScript's `[[Prototype]]` chain resolve property lookups?",
+    "frontCode": null,
+    "back": "JS looks on the object first, then walks up its `[[Prototype]]` links until it finds the property or hits `null`. Use `hasOwnProperty()` to check only own properties.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " animal = { breathe() { "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "val",
+        "text": "'breathing'"
+      },
+      {
+        "type": "plain",
+        "text": "; } };"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " dog = Object.create(animal); dog.name = "
+      },
+      {
+        "type": "val",
+        "text": "'Rex'"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "// dog -> animal -> Object.prototype -> null"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "dog.hasOwnProperty("
+      },
+      {
+        "type": "val",
+        "text": "'breathe'"
+      },
+      {
+        "type": "plain",
+        "text": "); "
+      },
+      {
+        "type": "cm",
+        "text": "// false (inherited)"
+      }
+    ]
+  },
+  {
+    "id": "js-proto-02",
+    "topic": "Prototypes",
+    "subtitle": "The new Operator",
+    "accent": "#c084fc",
+    "front": "What 4 steps does the `new` keyword perform under the hood?",
+    "frontCode": null,
+    "back": "1) Creates an empty object. 2) Links its `[[Prototype]]` to `Constructor.prototype`. 3) Calls the constructor with `this` bound to the new object. 4) Returns the new object (unless another object is returned).",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "function"
+      },
+      {
+        "type": "plain",
+        "text": " Person(name) { "
+      },
+      {
+        "type": "kw",
+        "text": "this"
+      },
+      {
+        "type": "plain",
+        "text": ".name = name; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "Person.prototype.greet = "
+      },
+      {
+        "type": "kw",
+        "text": "function"
+      },
+      {
+        "type": "plain",
+        "text": "() {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "val",
+        "text": "`Hi, I'm ${this.name}`"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "};"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " alice = "
+      },
+      {
+        "type": "kw",
+        "text": "new"
+      },
+      {
+        "type": "plain",
+        "text": " Person("
+      },
+      {
+        "type": "val",
+        "text": "'Alice'"
+      },
+      {
+        "type": "plain",
+        "text": ");"
+      }
+    ]
+  },
+  {
+    "id": "js-proto-03",
+    "topic": "Prototypes",
+    "subtitle": "ES6 class Sugar",
+    "accent": "#c084fc",
+    "front": "What does ES6 `class` syntax actually create under the hood?",
+    "frontCode": null,
+    "back": "It is **syntactic sugar** over prototypes — there are no real classes. `extends` links the prototype chain, and `super()` must be called before using `this` in a subclass constructor.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "class"
+      },
+      {
+        "type": "plain",
+        "text": " Dog "
+      },
+      {
+        "type": "kw",
+        "text": "extends"
+      },
+      {
+        "type": "plain",
+        "text": " Animal {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  constructor(name, breed) {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "    "
+      },
+      {
+        "type": "kw",
+        "text": "super"
+      },
+      {
+        "type": "plain",
+        "text": "(name); "
+      },
+      {
+        "type": "kw",
+        "text": "this"
+      },
+      {
+        "type": "plain",
+        "text": ".breed = breed;"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "}"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "// rex -> Dog.prototype -> Animal.prototype -> Object.prototype"
+      }
+    ]
+  },
+  {
+    "id": "js-this-01",
+    "topic": "this",
+    "subtitle": "The 4 Rules of this",
+    "accent": "#f472b6",
+    "front": "What are the 4 rules that determine `this` at call time?",
+    "frontCode": null,
+    "back": "In priority order: **1. Explicit** (`call`/`apply`/`bind`), **2. `new`** (new object), **3. Implicit** (object before the dot), **4. Default** (`window` or `undefined` in strict mode).",
+    "backCode": [
+      {
+        "type": "plain",
+        "text": "fn.call(user, "
+      },
+      {
+        "type": "val",
+        "text": "'Hi'"
+      },
+      {
+        "type": "plain",
+        "text": ");      "
+      },
+      {
+        "type": "cm",
+        "text": "// args listed"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "fn.apply(user, ["
+      },
+      {
+        "type": "val",
+        "text": "'Hi'"
+      },
+      {
+        "type": "plain",
+        "text": "]);   "
+      },
+      {
+        "type": "cm",
+        "text": "// args in array"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " bound = fn.bind(user); "
+      },
+      {
+        "type": "cm",
+        "text": "// new bound fn"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "obj.greet();              "
+      },
+      {
+        "type": "cm",
+        "text": "// implicit: this = obj"
+      }
+    ]
+  },
+  {
+    "id": "js-this-02",
+    "topic": "this",
+    "subtitle": "Lost this & Arrow Fix",
+    "accent": "#f472b6",
+    "front": "Why does passing a regular function as a callback lose `this`, and how do arrow functions fix it?",
+    "frontCode": null,
+    "back": "Without the dot notation at call time, regular functions fall back to default `this`. Arrow functions have **no own `this`** — they inherit it lexically from where they were written.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "// Bug: regular fn loses this in setInterval"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "setInterval("
+      },
+      {
+        "type": "kw",
+        "text": "function"
+      },
+      {
+        "type": "plain",
+        "text": "() { "
+      },
+      {
+        "type": "kw",
+        "text": "this"
+      },
+      {
+        "type": "plain",
+        "text": ".s++; }, 1000);"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "// Fix: arrow inherits lexical this"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "setInterval(() => { "
+      },
+      {
+        "type": "kw",
+        "text": "this"
+      },
+      {
+        "type": "plain",
+        "text": ".s++; }, 1000);"
+      }
+    ]
+  },
+  {
+    "id": "js-this-03",
+    "topic": "this",
+    "subtitle": "Arrow as Method Trap",
+    "accent": "#f472b6",
+    "front": "Why shouldn't you use an arrow function as an object method?",
+    "frontCode": null,
+    "back": "Arrow functions don't bind their own `this` — they capture the enclosing scope (often `window` or `undefined`). Use regular functions for methods and arrows for callbacks inside them.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " obj = {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  name: "
+      },
+      {
+        "type": "val",
+        "text": "'JS'"
+      },
+      {
+        "type": "plain",
+        "text": ","
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  bad: () => "
+      },
+      {
+        "type": "kw",
+        "text": "this"
+      },
+      {
+        "type": "plain",
+        "text": ".name,     "
+      },
+      {
+        "type": "cm",
+        "text": "// undefined!"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  good() { "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "kw",
+        "text": "this"
+      },
+      {
+        "type": "plain",
+        "text": ".name; } "
+      },
+      {
+        "type": "cm",
+        "text": "// 'JS'"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "};"
+      }
+    ]
+  },
+  {
+    "id": "js-arr-01",
+    "topic": "Arrays & Objects",
+    "subtitle": "Destructuring",
+    "accent": "#4ade80",
+    "front": "How do you destructure with defaults, renaming, and nesting in JS?",
+    "frontCode": null,
+    "back": "Arrays destructure by **position**; objects by **key name**. You can provide defaults (`=`), rename (`key: alias`), and destructure directly in function parameters.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " [first, , third, ...rest] = [1, 2, 3, 4];"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " { name: userName, city = "
+      },
+      {
+        "type": "val",
+        "text": "'Unknown'"
+      },
+      {
+        "type": "plain",
+        "text": " } = user;"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " { address: { zip } } = user;"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " greet = ({ name, age = 0 }) => name;"
+      }
+    ]
+  },
+  {
+    "id": "js-arr-02",
+    "topic": "Arrays & Objects",
+    "subtitle": "Functional Array Methods",
+    "accent": "#4ade80",
+    "front": "Which core array methods transform, filter, and check elements without mutating the original?",
+    "frontCode": null,
+    "back": "`map`, `filter`, `reduce`, `find`, `findIndex`, `some`, `every`, `includes`, `flat`, and `flatMap` all leave the original array untouched.",
+    "backCode": [
+      {
+        "type": "plain",
+        "text": "nums.map(x => x * 2);                "
+      },
+      {
+        "type": "cm",
+        "text": "// new array"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "nums.filter(x => x > 2);             "
+      },
+      {
+        "type": "cm",
+        "text": "// subset"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "nums.reduce((a, x) => a + x, 0);     "
+      },
+      {
+        "type": "cm",
+        "text": "// single value"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "[1, 2].flatMap(x => [x, x * 2]);     "
+      },
+      {
+        "type": "cm",
+        "text": "// [1,2,2,4]"
+      }
+    ]
+  },
+  {
+    "id": "js-arr-03",
+    "topic": "Arrays & Objects",
+    "subtitle": "Mutating Array Methods",
+    "accent": "#4ade80",
+    "front": "Which common array methods **mutate** the original array, and how do you sort safely?",
+    "frontCode": null,
+    "back": "`push`, `pop`, `splice`, and `sort` mutate in place. Always shallow-copy with spread before sorting if you need immutability.",
+    "backCode": [
+      {
+        "type": "plain",
+        "text": "nums.push(6);    "
+      },
+      {
+        "type": "cm",
+        "text": "// mutates"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "nums.splice(1,1);"
+      },
+      {
+        "type": "cm",
+        "text": "// mutates"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "// Safe immutable sort:"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " sorted = [...nums].sort((a, b) => a - b);"
+      }
+    ]
+  },
+  {
+    "id": "js-arr-04",
+    "topic": "Arrays & Objects",
+    "subtitle": "Object Static Methods",
+    "accent": "#4ade80",
+    "front": "How do you inspect, transform, and freeze plain objects using `Object.*` static methods?",
+    "frontCode": null,
+    "back": "`Object.keys`, `values`, and `entries` extract arrays. Pair `Object.entries` with `Object.fromEntries` to transform values cleanly; `Object.freeze` prevents mutations.",
+    "backCode": [
+      {
+        "type": "plain",
+        "text": "Object.keys(u); Object.values(u); Object.entries(u);"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " copy = { ...u, "
+      },
+      {
+        "type": "prop",
+        "text": "age"
+      },
+      {
+        "type": "plain",
+        "text": ": 31 };"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " frozen = Object.freeze({ "
+      },
+      {
+        "type": "prop",
+        "text": "x"
+      },
+      {
+        "type": "plain",
+        "text": ": 1 });"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "Object.fromEntries(Object.entries(u).map(([k,v]) => [k, v]));"
+      }
+    ]
+  },
+  {
+    "id": "js-async-01",
+    "topic": "Async",
+    "subtitle": "Event Loop Order",
+    "accent": "#38bdf8",
+    "front": "In what order does the Event Loop execute synchronous code, microtasks, and macrotasks?",
+    "frontCode": null,
+    "back": "**Sync code** runs to completion first. Then the **microtask queue** (Promises, `queueMicrotask`) drains completely before the next **macrotask** (`setTimeout`, `setInterval`, I/O).",
+    "backCode": [
+      {
+        "type": "plain",
+        "text": "console.log("
+      },
+      {
+        "type": "val",
+        "text": "'1 - sync'"
+      },
+      {
+        "type": "plain",
+        "text": ");"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "setTimeout(() => console.log("
+      },
+      {
+        "type": "val",
+        "text": "'4 - macro'"
+      },
+      {
+        "type": "plain",
+        "text": "), 0);"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "Promise.resolve().then(() => console.log("
+      },
+      {
+        "type": "val",
+        "text": "'3 - micro'"
+      },
+      {
+        "type": "plain",
+        "text": "));"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "console.log("
+      },
+      {
+        "type": "val",
+        "text": "'2 - sync'"
+      },
+      {
+        "type": "plain",
+        "text": "); "
+      },
+      {
+        "type": "cm",
+        "text": "// Output: 1, 2, 3, 4"
+      }
+    ]
+  },
+  {
+    "id": "js-async-02",
+    "topic": "Async",
+    "subtitle": "Promise Combinators",
+    "accent": "#38bdf8",
+    "front": "How do `Promise.all`, `allSettled`, `race`, and `any` differ?",
+    "frontCode": null,
+    "back": "`all` rejects if any rejects. `allSettled` waits for all and returns `{status, value/reason}`. `race` settles with the first settled. `any` resolves with the first *fulfilled*.",
+    "backCode": [
+      {
+        "type": "plain",
+        "text": "Promise.all([p1, p2]);        "
+      },
+      {
+        "type": "cm",
+        "text": "// fail-fast"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "Promise.allSettled([p1, p2]); "
+      },
+      {
+        "type": "cm",
+        "text": "// always resolves"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "Promise.race([p1, p2]);       "
+      },
+      {
+        "type": "cm",
+        "text": "// first to settle"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "Promise.any([p1, p2]);        "
+      },
+      {
+        "type": "cm",
+        "text": "// first to resolve"
+      }
+    ]
+  },
+  {
+    "id": "js-async-03",
+    "topic": "Async",
+    "subtitle": "async / await & Parallel",
+    "accent": "#38bdf8",
+    "front": "How do you avoid unnecessary sequential `await` waterfalls?",
+    "frontCode": null,
+    "back": "When requests are independent, kick them off simultaneously with `Promise.all`. Only `await` sequentially when the second call depends on the first's result.",
+    "backCode": [
+      {
+        "type": "cm",
+        "text": "// Parallel (fast)"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " [user, posts] = "
+      },
+      {
+        "type": "kw",
+        "text": "await"
+      },
+      {
+        "type": "plain",
+        "text": " Promise.all(["
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  fetchUser(1), fetchPosts(1)"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "]);"
+      }
+    ]
+  },
+  {
+    "id": "js-async-04",
+    "topic": "Async",
+    "subtitle": "fetch() Error Trap",
+    "accent": "#38bdf8",
+    "front": "Why doesn't a `404` or `500` response trigger the `catch` block when using `fetch()`?",
+    "frontCode": null,
+    "back": "`fetch()` only rejects on **network failure**. HTTP error statuses still resolve, so always check `res.ok` (or `res.status`) and throw manually.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " res = "
+      },
+      {
+        "type": "kw",
+        "text": "await"
+      },
+      {
+        "type": "plain",
+        "text": " fetch("
+      },
+      {
+        "type": "val",
+        "text": "`/api/users/${id}`"
+      },
+      {
+        "type": "plain",
+        "text": ");"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "if"
+      },
+      {
+        "type": "plain",
+        "text": " (!res.ok) "
+      },
+      {
+        "type": "kw",
+        "text": "throw new"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "sel",
+        "text": "Error"
+      },
+      {
+        "type": "plain",
+        "text": "("
+      },
+      {
+        "type": "val",
+        "text": "'Not found'"
+      },
+      {
+        "type": "plain",
+        "text": ");"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " data = "
+      },
+      {
+        "type": "kw",
+        "text": "await"
+      },
+      {
+        "type": "plain",
+        "text": " res.json();"
+      }
+    ]
+  },
+  {
+    "id": "js-mod-01",
+    "topic": "Modules",
+    "subtitle": "Named vs Default Exports",
+    "accent": "#c084fc",
+    "front": "How do named and default exports differ in syntax and refactoring safety?",
+    "frontCode": null,
+    "back": "A file can have many named exports (curly braces, must match name, refactor-friendly) and only one default export (can be imported under any name).",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "export const"
+      },
+      {
+        "type": "plain",
+        "text": " add = (a, b) => a + b;"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "export default function"
+      },
+      {
+        "type": "plain",
+        "text": " sub(a, b) { "
+      },
+      {
+        "type": "kw",
+        "text": "return"
+      },
+      {
+        "type": "plain",
+        "text": " a - b; }"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "import"
+      },
+      {
+        "type": "plain",
+        "text": " sub, { add "
+      },
+      {
+        "type": "kw",
+        "text": "as"
+      },
+      {
+        "type": "plain",
+        "text": " sum } "
+      },
+      {
+        "type": "kw",
+        "text": "from"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "val",
+        "text": "'./math.js'"
+      },
+      {
+        "type": "plain",
+        "text": ";"
+      }
+    ]
+  },
+  {
+    "id": "js-mod-02",
+    "topic": "Modules",
+    "subtitle": "Dynamic Import",
+    "accent": "#c084fc",
+    "front": "What does `import('./file.js')` return and what problem does it solve?",
+    "frontCode": null,
+    "back": "Dynamic `import()` loads a module on demand and returns a **Promise** — enabling code splitting (e.g. `React.lazy`) so you only ship code when needed.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " loadChart = "
+      },
+      {
+        "type": "kw",
+        "text": "async"
+      },
+      {
+        "type": "plain",
+        "text": " () => {"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " { Chart } = "
+      },
+      {
+        "type": "kw",
+        "text": "await import"
+      },
+      {
+        "type": "plain",
+        "text": "("
+      },
+      {
+        "type": "val",
+        "text": "'./chart.js'"
+      },
+      {
+        "type": "plain",
+        "text": ");"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "kw",
+        "text": "return new"
+      },
+      {
+        "type": "plain",
+        "text": " Chart();"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "};"
+      }
+    ]
+  },
+  {
+    "id": "js-mod-03",
+    "topic": "Modules",
+    "subtitle": "Module Scope & Caching",
+    "accent": "#c084fc",
+    "front": "What are the 4 key behavioral differences of ES modules vs classic scripts?",
+    "frontCode": null,
+    "back": "1) Strict mode by default. 2) Top-level `this` is `undefined` (not `window`). 3) Evaluated once and cached (shared live bindings). 4) Top-level `await` is supported.",
+    "backCode": [
+      {
+        "type": "plain",
+        "text": "console.log("
+      },
+      {
+        "type": "kw",
+        "text": "this"
+      },
+      {
+        "type": "plain",
+        "text": "); "
+      },
+      {
+        "type": "cm",
+        "text": "// undefined in ES module"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "cm",
+        "text": "// Top-level await works:"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "const"
+      },
+      {
+        "type": "plain",
+        "text": " cfg = "
+      },
+      {
+        "type": "kw",
+        "text": "await"
+      },
+      {
+        "type": "plain",
+        "text": " fetch("
+      },
+      {
+        "type": "val",
+        "text": "'/cfg.json'"
+      },
+      {
+        "type": "plain",
+        "text": ").then(r => r.json());"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "kw",
+        "text": "export"
+      },
+      {
+        "type": "plain",
+        "text": " { cfg };"
+      }
+    ]
+  }
+]

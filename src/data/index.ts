@@ -1,5 +1,7 @@
 import type { DeckDefinition, Flashcard } from '../types/flashcards';
 import data_css from './data_CSS.json';
+import data_html from './data_HTML.json';
+import data_js from './data_JS.json';
 import data_ts from './data_TS.json';
 
 export const DECKS: DeckDefinition[] = [
@@ -14,6 +16,18 @@ export const DECKS: DeckDefinition[] = [
     title: 'TypeScript',
     accent: '#3b82f6',
     cards: data_ts as Flashcard[],
+  },
+  {
+    id: 'data_03',
+    title: 'JavaScript',
+    accent: '#facc15',
+    cards: data_js as Flashcard[],
+  },
+  {
+    id: 'data_04',
+    title: 'HTML',
+    accent: '#fb923c',
+    cards: data_html as Flashcard[],
   },
 ];
 

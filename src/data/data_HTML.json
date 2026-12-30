@@ -1,0 +1,2108 @@
+[
+  {
+    "id": "html-struct-01",
+    "topic": "Document Structure",
+    "subtitle": "DOCTYPE & Root",
+    "accent": "#fb923c",
+    "front": "What do `<!DOCTYPE html>` and `<html lang=\"en\">` do, and why is `lang` important?",
+    "frontCode": null,
+    "back": "`<!DOCTYPE html>` triggers HTML5 standards mode (must be line 1). `<html lang>` declares the document language for screen readers, translation, and SEO.",
+    "backCode": [
+      {
+        "type": "kw",
+        "text": "<!DOCTYPE html>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<html"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "lang"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"en\""
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "cm",
+        "text": "<!-- dir=\"ltr\" | \"rtl\" -->"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "</html>"
+      }
+    ]
+  },
+  {
+    "id": "html-struct-02",
+    "topic": "Document Structure",
+    "subtitle": "meta & link",
+    "accent": "#facc15",
+    "front": "Which `<meta>` and `<link>` tags belong in `<head>` for responsive rendering, SEO, and preloading?",
+    "frontCode": null,
+    "back": "Set `UTF-8` first, `viewport` for mobile scaling, `rel=\"stylesheet\"` for CSS, and `rel=\"preload\"` (with `as` + `crossorigin` for fonts).",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<meta"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "charset"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"UTF-8\""
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<meta"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "name"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"viewport\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "content"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"width=device-width, initial-scale=1.0\""
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<link"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "rel"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"preload\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "href"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"font.woff2\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "as"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"font\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "crossorigin"
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      }
+    ]
+  },
+  {
+    "id": "html-struct-03",
+    "topic": "Document Structure",
+    "subtitle": "defer vs async",
+    "accent": "#38bdf8",
+    "front": "How do `<script defer>`, `<script async>`, and `<script type=\"module\">` differ?",
+    "frontCode": null,
+    "back": "`defer` downloads in parallel and runs **after** HTML parsing in order. `async` runs immediately when downloaded (no order). `type=\"module\"` implies `defer` and enables ES imports.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<script"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "src"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"app.js\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "defer"
+      },
+      {
+        "type": "sel",
+        "text": "></script>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<script"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "src"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"ads.js\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "async"
+      },
+      {
+        "type": "sel",
+        "text": "></script>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<script"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "type"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"module\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "src"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"main.js\""
+      },
+      {
+        "type": "sel",
+        "text": "></script>"
+      }
+    ]
+  },
+  {
+    "id": "html-struct-04",
+    "topic": "Document Structure",
+    "subtitle": "base & body",
+    "accent": "#4ade80",
+    "front": "What does `<base>` affect, and what are the rules for `<body>`?",
+    "frontCode": null,
+    "back": "`<base href>` sets the base URL for all relative links/assets on the page (use cautiously). `<body>` holds the single visible document container.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<base"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "href"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"https://example.com/\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "target"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"_blank\""
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<body>"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "cm",
+        "text": "<!-- one per document -->"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "sel",
+        "text": "</body>"
+      }
+    ]
+  },
+  {
+    "id": "html-sem-01",
+    "topic": "Semantic Layout",
+    "subtitle": "Landmarks",
+    "accent": "#38bdf8",
+    "front": "What are the rules for `<main>`, `<header>`, `<footer>`, and `<nav>`?",
+    "frontCode": null,
+    "back": "Keep **one** visible `<main>` per page (not inside `article`/`aside`/`nav`/`header`). `<header>` and `<footer>` can repeat per sectioning ancestor. Name multiple `<nav>`s with `aria-label`.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<nav"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "aria-label"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"Main navigation\""
+      },
+      {
+        "type": "sel",
+        "text": ">...</nav>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<main>"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "cm",
+        "text": "<!-- dominant body content -->"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "sel",
+        "text": "</main>"
+      }
+    ]
+  },
+  {
+    "id": "html-sem-02",
+    "topic": "Semantic Layout",
+    "subtitle": "article vs section vs div",
+    "accent": "#22d3ee",
+    "front": "How do you choose between `<article>`, `<section>`, and `<div>`?",
+    "frontCode": null,
+    "back": "**`<article>`** is self-contained/syndicatable. **`<section>`** is a thematic grouping that warrants a heading. **`<div>`** has zero semantics — use for styling/layout hooks.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<article>"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "cm",
+        "text": "<!-- card, post, comment -->"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "sel",
+        "text": "</article>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<section><h2>"
+      },
+      {
+        "type": "plain",
+        "text": "Features"
+      },
+      {
+        "type": "sel",
+        "text": "</h2></section>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<div"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "class"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"container\""
+      },
+      {
+        "type": "sel",
+        "text": "></div>"
+      }
+    ]
+  },
+  {
+    "id": "html-sem-03",
+    "topic": "Semantic Layout",
+    "subtitle": "aside & span",
+    "accent": "#22d3ee",
+    "front": "What are `<aside>` and `<span>` used for?",
+    "frontCode": null,
+    "back": "`<aside>` holds tangentially related content (sidebars, pull quotes, bios). `<span>` is a generic inline wrapper with no semantic meaning.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<aside>"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "cm",
+        "text": "<!-- sidebar / related links -->"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "sel",
+        "text": "</aside>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<p>"
+      },
+      {
+        "type": "plain",
+        "text": "Price: "
+      },
+      {
+        "type": "sel",
+        "text": "<span"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "class"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"price\""
+      },
+      {
+        "type": "sel",
+        "text": ">$9.99</span></p>"
+      }
+    ]
+  },
+  {
+    "id": "html-text-01",
+    "topic": "Text & Content",
+    "subtitle": "Emphasis & Formatting",
+    "accent": "#facc15",
+    "front": "How do `<strong>`/`<em>` differ from `<b>`/`<i>`, and what do `<small>`, `<mark>`, `<del>`, `<ins>` represent?",
+    "frontCode": null,
+    "back": "`<strong>`/`<em>` carry semantic importance/stress; `<b>`/`<i>` are stylistic. `<small>` = fine print, `<mark>` = highlight, `<del>` = removed, `<ins>` = inserted.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<strong>"
+      },
+      {
+        "type": "plain",
+        "text": "Warning: "
+      },
+      {
+        "type": "sel",
+        "text": "</strong><em>"
+      },
+      {
+        "type": "plain",
+        "text": "not"
+      },
+      {
+        "type": "sel",
+        "text": "</em>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<del>"
+      },
+      {
+        "type": "plain",
+        "text": "$99"
+      },
+      {
+        "type": "sel",
+        "text": "</del> <ins>"
+      },
+      {
+        "type": "plain",
+        "text": "$49"
+      },
+      {
+        "type": "sel",
+        "text": "</ins>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<mark>"
+      },
+      {
+        "type": "plain",
+        "text": "React"
+      },
+      {
+        "type": "sel",
+        "text": "</mark> <small>"
+      },
+      {
+        "type": "plain",
+        "text": "* terms"
+      },
+      {
+        "type": "sel",
+        "text": "</small>"
+      }
+    ]
+  },
+  {
+    "id": "html-text-02",
+    "topic": "Text & Content",
+    "subtitle": "Quotes & Citations",
+    "accent": "#22d3ee",
+    "front": "How do `<blockquote>`, `<cite>`, and `<q>` differ?",
+    "frontCode": null,
+    "back": "`<blockquote>` is a block quote; `<q>` is an inline short quote (browser adds quotes); `<cite>` names the **title of a work**, not the author.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<blockquote"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "cite"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"https://source.url\""
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "sel",
+        "text": "<p>"
+      },
+      {
+        "type": "plain",
+        "text": "Quote text"
+      },
+      {
+        "type": "sel",
+        "text": "</p><footer>"
+      },
+      {
+        "type": "plain",
+        "text": "— "
+      },
+      {
+        "type": "sel",
+        "text": "<cite>"
+      },
+      {
+        "type": "plain",
+        "text": "Book Title"
+      },
+      {
+        "type": "sel",
+        "text": "</cite></footer>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "</blockquote>"
+      }
+    ]
+  },
+  {
+    "id": "html-text-03",
+    "topic": "Text & Content",
+    "subtitle": "abbr, address & time",
+    "accent": "#22d3ee",
+    "front": "What are the semantics of `<abbr>`, `<address>`, and `<time datetime>`?",
+    "frontCode": null,
+    "back": "`<abbr title>` expands abbreviations; `<address>` holds contact info for the nearest article/body; `<time datetime>` supplies ISO 8601 machine-readable dates.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<abbr"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "title"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"Cascading Style Sheets\""
+      },
+      {
+        "type": "sel",
+        "text": ">CSS</abbr>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<time"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "datetime"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"2026-02-27\""
+      },
+      {
+        "type": "sel",
+        "text": ">Feb 27, 2026</time>"
+      }
+    ]
+  },
+  {
+    "id": "html-text-04",
+    "topic": "Text & Content",
+    "subtitle": "Code & Math Family",
+    "accent": "#4ade80",
+    "front": "When should you use `<pre>`, `<code>`, `<kbd>`, `<var>`, `<samp>`, `<sub>`, and `<sup>`?",
+    "frontCode": null,
+    "back": "`<pre>` preserves whitespace; `<code>` = inline code; `<kbd>` = key input; `<var>` = variable; `<samp>` = program output; `<sub>`/`<sup>` = subscripts/superscripts.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<pre><code>"
+      },
+      {
+        "type": "plain",
+        "text": "const x = 42;"
+      },
+      {
+        "type": "sel",
+        "text": "</code></pre>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<kbd>"
+      },
+      {
+        "type": "plain",
+        "text": "Ctrl + S"
+      },
+      {
+        "type": "sel",
+        "text": "</kbd> "
+      },
+      {
+        "type": "plain",
+        "text": "H"
+      },
+      {
+        "type": "sel",
+        "text": "<sub>"
+      },
+      {
+        "type": "plain",
+        "text": "2"
+      },
+      {
+        "type": "sel",
+        "text": "</sub>O"
+      }
+    ]
+  },
+  {
+    "id": "html-list-01",
+    "topic": "Lists",
+    "subtitle": "ul, ol & li",
+    "accent": "#4ade80",
+    "front": "What `<ol>` attributes control numbering, and why are lists preferred for navbars?",
+    "frontCode": null,
+    "back": "`<ol>` supports `start`, `reversed`, and `type` (prefer CSS `list-style-type`). Navbars use `<nav><ul><li><a>` so screen readers announce navigation structure.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<ol"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "start"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"3\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "reversed"
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "sel",
+        "text": "<li>"
+      },
+      {
+        "type": "plain",
+        "text": "Step three"
+      },
+      {
+        "type": "sel",
+        "text": "</li>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "</ol>"
+      }
+    ]
+  },
+  {
+    "id": "html-list-02",
+    "topic": "Lists",
+    "subtitle": "Description Lists",
+    "accent": "#4ade80",
+    "front": "When should you use `<dl>`, `<dt>`, and `<dd>`?",
+    "frontCode": null,
+    "back": "For term/definition pairs — glossaries, FAQs, metadata, or key-value specs. Multiple `<dd>` elements can describe a single `<dt>`.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<dl>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "sel",
+        "text": "<dt>"
+      },
+      {
+        "type": "plain",
+        "text": "HTML"
+      },
+      {
+        "type": "sel",
+        "text": "</dt><dd>"
+      },
+      {
+        "type": "plain",
+        "text": "HyperText Markup Language"
+      },
+      {
+        "type": "sel",
+        "text": "</dd>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "</dl>"
+      }
+    ]
+  },
+  {
+    "id": "html-media-01",
+    "topic": "Links & Media",
+    "subtitle": "Anchors & Security",
+    "accent": "#facc15",
+    "front": "Why is `rel=\"noopener noreferrer\"` critical with `target=\"_blank\"`, and when should `<a>` NOT be used?",
+    "frontCode": null,
+    "back": "It blocks tab-napping exploits. Never use `<a>` for actions/buttons — use `<button>` instead.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<a"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "href"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"https://example.com\""
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "   "
+      },
+      {
+        "type": "prop",
+        "text": "target"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"_blank\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "rel"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"noopener noreferrer\""
+      },
+      {
+        "type": "sel",
+        "text": ">Visit</a>"
+      }
+    ]
+  },
+  {
+    "id": "html-media-02",
+    "topic": "Links & Media",
+    "subtitle": "img Performance & CLS",
+    "accent": "#facc15",
+    "front": "Which `<img>` attributes prevent layout shift (CLS) and optimize loading?",
+    "frontCode": null,
+    "back": "Always set `width` and `height` (prevents CLS), `alt` (`\"\"` if decorative), `decoding=\"async\"`, `loading=\"lazy\"` for below-the-fold images, and `fetchpriority=\"high\"` for LCP hero images.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<img"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "src"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"hero.jpg\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "alt"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"Hero\""
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "     "
+      },
+      {
+        "type": "prop",
+        "text": "width"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"800\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "height"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"600\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "fetchpriority"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"high\""
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      }
+    ]
+  },
+  {
+    "id": "html-media-03",
+    "topic": "Links & Media",
+    "subtitle": "picture, figure & SVG/Canvas",
+    "accent": "#f472b6",
+    "front": "How do `<picture>`, `<figure>`, `<svg>`, and `<canvas>` each serve different media needs?",
+    "frontCode": null,
+    "back": "`<picture>` picks art-directed crops or formats (WebP/AVIF). `<figure>` pairs media with `<figcaption>`. `<svg>` is vector/DOM; `<canvas>` is imperative pixel drawing.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<picture>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "sel",
+        "text": "<source"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "media"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"(min-width: 800px)\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "srcset"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"w.webp\""
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "sel",
+        "text": "<img"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "src"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"f.jpg\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "alt"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"Fallback\""
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "</picture>"
+      }
+    ]
+  },
+  {
+    "id": "html-av-01",
+    "topic": "Video & Audio",
+    "subtitle": "video & audio Rules",
+    "accent": "#f87171",
+    "front": "What attributes are required for mobile/autoplay `<video>`, and how does `<audio>` differ?",
+    "frontCode": null,
+    "back": "Autoplay typically requires `muted` (and `playsinline` on iOS for inline playback). Set `width`/`height` and `poster` to avoid CLS. `<audio>` omits visual attributes.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<video"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "controls"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "autoplay"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "muted"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "playsinline"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "       "
+      },
+      {
+        "type": "prop",
+        "text": "poster"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"thumb.jpg\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "width"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"800\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "height"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"450\""
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      }
+    ]
+  },
+  {
+    "id": "html-av-02",
+    "topic": "Video & Audio",
+    "subtitle": "source & track (WebVTT)",
+    "accent": "#fb923c",
+    "front": "How do `<source>` and `<track>` work inside `<video>`?",
+    "frontCode": null,
+    "back": "`<source>` offers fallback formats (e.g. WebM before MP4). `<track>` attaches WebVTT captions/subtitles/chapters with `kind`, `srclang`, and `label`.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<source"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "src"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"movie.webm\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "type"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"video/webm\""
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<track"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "src"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"subs.vtt\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "kind"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"subtitles\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "srclang"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"en\""
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      }
+    ]
+  },
+  {
+    "id": "html-form-01",
+    "topic": "Forms",
+    "subtitle": "form & enctype",
+    "accent": "#f472b6",
+    "front": "When do you need `enctype=\"multipart/form-data\"` and `novalidate` on `<form>`?",
+    "frontCode": null,
+    "back": "`multipart/form-data` is required for file uploads. `novalidate` disables native browser validation when JS/React handles validation.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<form"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "action"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"/upload\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "method"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"post\""
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "      "
+      },
+      {
+        "type": "prop",
+        "text": "enctype"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"multipart/form-data\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "novalidate"
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      }
+    ]
+  },
+  {
+    "id": "html-form-02",
+    "topic": "Forms",
+    "subtitle": "input Validation & State",
+    "accent": "#f472b6",
+    "front": "How do `disabled` vs `readonly` differ, and which attributes constrain `<input>` values?",
+    "frontCode": null,
+    "back": "`disabled` blocks interaction and **omits** the field from submission; `readonly` blocks editing but **still submits**. Constraints: `required`, `pattern`, `min`/`max`/`step`, `minlength`/`maxlength`.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<input"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "type"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"file\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "accept"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"image/*\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "multiple"
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<input"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "type"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"email\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "autocomplete"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"email\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "required"
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      }
+    ]
+  },
+  {
+    "id": "html-form-03",
+    "topic": "Forms",
+    "subtitle": "label, fieldset & button Trap",
+    "accent": "#f472b6",
+    "front": "Why must you explicitly set `type=\"button\"` inside a `<form>`, and how do you group radios accessibly?",
+    "frontCode": null,
+    "back": "Default `<button>` type inside a form is `submit`. Associate labels via `for`/`id` or wrapping, and wrap radio groups in `<fieldset>` + `<legend>`.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<button"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "type"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"button\""
+      },
+      {
+        "type": "sel",
+        "text": ">Click</button>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<fieldset><legend>"
+      },
+      {
+        "type": "plain",
+        "text": "Plan"
+      },
+      {
+        "type": "sel",
+        "text": "</legend>...</fieldset>"
+      }
+    ]
+  },
+  {
+    "id": "html-form-04",
+    "topic": "Forms",
+    "subtitle": "select, datalist & Meters",
+    "accent": "#c084fc",
+    "front": "How do `<datalist>`, `<output>`, `<progress>`, and `<meter>` differ?",
+    "frontCode": null,
+    "back": "`<datalist>` suggests options while allowing free typing. `<output>` shows calculated results; `<progress>` tracks completion (0..max); `<meter>` shows a ranged gauge with low/high/optimum.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<input"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "list"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"browsers\""
+      },
+      {
+        "type": "sel",
+        "text": "><datalist"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "id"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"browsers\""
+      },
+      {
+        "type": "sel",
+        "text": ">...</datalist>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<meter"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "value"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"0.8\""
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "optimum"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"0.9\""
+      },
+      {
+        "type": "sel",
+        "text": ">80%</meter>"
+      }
+    ]
+  },
+  {
+    "id": "html-tbl-01",
+    "topic": "Tables",
+    "subtitle": "Semantic Table Structure",
+    "accent": "#fb923c",
+    "front": "What elements and attributes make an HTML data table accessible?",
+    "frontCode": null,
+    "back": "Use `<caption>` first, group rows with `<thead>`/`<tbody>`/`<tfoot>`, mark headers with `<th scope=\"col|row\">`, and merge cells with `colspan`/`rowspan`.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<table><caption>"
+      },
+      {
+        "type": "plain",
+        "text": "Q3 Sales"
+      },
+      {
+        "type": "sel",
+        "text": "</caption>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "sel",
+        "text": "<thead><tr><th"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "scope"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"col\""
+      },
+      {
+        "type": "sel",
+        "text": ">Region</th></tr></thead>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "sel",
+        "text": "<tbody><tr><td"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "colspan"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"2\""
+      },
+      {
+        "type": "sel",
+        "text": ">Total</td></tr></tbody>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "</table>"
+      }
+    ]
+  },
+  {
+    "id": "html-int-01",
+    "topic": "Interactive",
+    "subtitle": "details & dialog",
+    "accent": "#22d3ee",
+    "front": "How do `<details>`/`<summary>` and `<dialog>` provide native UI without external libraries?",
+    "frontCode": null,
+    "back": "`<details>` toggles disclosure via `<summary>` (`open` starts expanded). `<dialog>` provides native modal/non-modal windows (`showModal()`, Escape, focus trap, `::backdrop`).",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<details"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "open"
+      },
+      {
+        "type": "sel",
+        "text": "><summary>"
+      },
+      {
+        "type": "plain",
+        "text": "Toggle"
+      },
+      {
+        "type": "sel",
+        "text": "</summary><p>...</p></details>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<dialog"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "id"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"modal\""
+      },
+      {
+        "type": "sel",
+        "text": ">...</dialog>"
+      }
+    ]
+  },
+  {
+    "id": "html-int-02",
+    "topic": "Interactive",
+    "subtitle": "template, slot & data",
+    "accent": "#22d3ee",
+    "front": "What are `<template>`, `<slot>`, and `<data value>` used for?",
+    "frontCode": null,
+    "back": "`<template>` holds inert HTML cloned via JS. `<slot>` receives Shadow DOM composition content. `<data value>` pairs human text with a machine-readable value.",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<template"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "id"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"card-tpl\""
+      },
+      {
+        "type": "sel",
+        "text": ">"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "plain",
+        "text": "  "
+      },
+      {
+        "type": "sel",
+        "text": "<slot"
+      },
+      {
+        "type": "plain",
+        "text": " "
+      },
+      {
+        "type": "prop",
+        "text": "name"
+      },
+      {
+        "type": "plain",
+        "text": "="
+      },
+      {
+        "type": "val",
+        "text": "\"title\""
+      },
+      {
+        "type": "sel",
+        "text": "></slot>"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "</template>"
+      }
+    ]
+  },
+  {
+    "id": "html-int-03",
+    "topic": "Interactive",
+    "subtitle": "Direction & Ruby Helpers",
+    "accent": "#22d3ee",
+    "front": "What do `<bdi>`, `<bdo>`, `<wbr>`, and `<ruby>`/`<rt>`/`<rp>` do?",
+    "frontCode": null,
+    "back": "`<bdi>` isolates unknown text direction; `<bdo dir>` forces it; `<wbr>` hints optional line breaks in long URLs; `<ruby>` renders pronunciation annotations (`<rp>` fallback parens).",
+    "backCode": [
+      {
+        "type": "sel",
+        "text": "<bdi>"
+      },
+      {
+        "type": "plain",
+        "text": "مرحبا"
+      },
+      {
+        "type": "sel",
+        "text": "</bdi> "
+      },
+      {
+        "type": "plain",
+        "text": "url/"
+      },
+      {
+        "type": "sel",
+        "text": "<wbr>"
+      },
+      {
+        "type": "plain",
+        "text": "path"
+      },
+      {
+        "type": "br"
+      },
+      {
+        "type": "sel",
+        "text": "<ruby>"
+      },
+      {
+        "type": "plain",
+        "text": "漢"
+      },
+      {
+        "type": "sel",
+        "text": "<rp>(</rp><rt>"
+      },
+      {
+        "type": "plain",
+        "text": "かん"
+      },
+      {
+        "type": "sel",
+        "text": "</rt><rp>)</rp></ruby>"
+      }
+    ]
+  }
+]
