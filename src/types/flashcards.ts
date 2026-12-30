@@ -17,7 +17,7 @@ export interface Flashcard {
 }
 
 export interface DeckDefinition {
-  id: string;       // np. "data_00"
+  id: string;       // np. "data_css"
   title: string;    // np. "CSS"
   accent: string;   // kolor ramki / postępu
   cards: Flashcard[];
